@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factus: come bien y entrena con un plan</title>
+<meta name="description" content="Calculadora de nutrición, rutinas y registro de comidas. Gratis y sin crear cuenta.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="canonical" href="https://salaseitor.github.io/factus/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://salaseitor.github.io/factus/">
+<meta property="og:title" content="Factus: come bien y entrena con un plan"><meta property="og:description" content="Calculadora de nutrición, rutinas y registro de comidas. Gratis y sin crear cuenta.">
+<meta property="og:image" content="https://salaseitor.github.io/factus/vista.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0C;--card:#1A1A1C;--line:#333336;--ink:#F5F3EE;--mute:#A8A8A8;--y:#FFD21F;--o:#FF7A1A;--red:#FF6B5B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,7vw,48px)}h2{font-size:clamp(26px,5vw,34px)}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.dnav{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:4px}
+.dnav button{width:52px;height:46px;border:0;background:transparent;color:var(--y);font-size:28px;font-weight:800;cursor:pointer}
+.dnav button:disabled{opacity:.2;cursor:default}.dnav b{text-transform:capitalize;font-size:17px}
+.meal{gap:10px}.mh{display:flex;justify-content:space-between;align-items:baseline;font-size:17px}.mh span{color:var(--mute);font-size:14px}
+.ment{display:flex;gap:10px;align-items:center;padding-top:10px;border-top:1px solid var(--line)}
+.ment img{width:54px;height:54px;object-fit:cover;border-radius:10px;flex:none}
+.ment b{display:block;overflow-wrap:anywhere}.ment span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.x{border:0;background:transparent;color:var(--mute);font-size:26px;width:44px;height:44px;cursor:pointer;flex:none}
+.fres{display:flex;flex-direction:column;gap:6px}
+.fres button{display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);cursor:pointer;min-height:52px}
+.fres button span{font-size:13px;color:var(--mute)}
+.mpick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mpick .opt{min-height:48px;padding:10px 14px}
+.mphoto{width:100%;max-height:280px;object-fit:cover;border-radius:12px}
+.mprev{font-weight:700;color:var(--y)}
+.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute)}.lg span{display:flex;align-items:center;gap:6px}.lg i{display:inline-block;width:14px;height:4px;border-radius:2px}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;max-width:640px;margin:0 auto}
+.logo{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:1px;background:none;border:0;padding:0;cursor:pointer}
+.tg{display:flex;background:var(--card);border-radius:10px;padding:3px}
+.tg button{border:0;border-radius:8px;min-height:38px;padding:0 12px;background:transparent;color:var(--mute);font-weight:700;font-size:13px;cursor:pointer}
+.tg button.on{background:var(--ink);color:var(--bg)}
+main{max-width:640px;margin:0 auto;padding:6px 18px 40px;display:flex;flex-direction:column;gap:18px}
+.bub{padding:14px 16px;border-radius:18px 18px 18px 4px;background:var(--card);line-height:1.45}
+.bub.y{background:var(--y);color:var(--bg);font-weight:600}
+.coachrow{display:flex;gap:12px;align-items:flex-start}
+.coachrow .m{flex:none;width:64px;height:64px;border-radius:16px;background:var(--card);display:grid;place-items:center}
+.coachrow .bub{flex:1}
+.m svg{width:88%;height:88%}
+.hero{display:grid;place-items:center}.hero svg{width:min(220px,55vw);height:auto}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border:0;border-radius:14px;background:var(--y);color:var(--bg);font-weight:800;font-size:16px;letter-spacing:.5px;cursor:pointer;width:100%;padding:0 18px;text-decoration:none}
+.btn.sec{background:transparent;color:var(--ink);border:2px solid var(--line);font-weight:600}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;min-height:56px}
+.opt.on{border-color:var(--y)}
+.opt b{font-weight:700}.opt span{font-size:13px;color:var(--mute);line-height:1.35}
+.coachpick .opt{flex-direction:row;align-items:center;font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:1px}
+.coachpick .opt .m{width:56px;height:56px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+input[type=number],input[type=text],select,textarea{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-size:17px;width:100%}
+textarea{padding:12px;min-height:110px;font-size:13px}
+.hint{font-size:13px;color:var(--mute);font-weight:400;line-height:1.4}
+.err{color:var(--red);font-size:14px;font-weight:600}
+.card{background:var(--card);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.chk{flex-direction:row;align-items:center;gap:12px;font-weight:500;font-size:15px;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--y);flex:none}
+.steps{display:flex;gap:6px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--y)}
+.kcal{background:var(--y);color:var(--bg);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:4px}
+.kcal .big{font-size:clamp(56px,14vw,76px)}.kcal .big small{font-size:24px}
+.kcal p{font-size:14px;font-weight:500}
+.mac{display:flex;flex-direction:column;gap:6px}
+.mac div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bar{height:10px;border-radius:5px;background:#2E2E31}.bar i{display:block;height:10px;border-radius:5px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--card);border-radius:18px;padding:16px}.tile .big{font-size:30px}.tile p{font-size:13px;color:var(--mute);margin-top:4px;line-height:1.4}
+.note{border-left:0;background:#2A2410;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.45}
+details{background:var(--card);border-radius:16px;padding:14px 16px}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+details table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+details td{padding:6px 0;border-bottom:1px solid var(--line)}details td:last-child{text-align:right;font-weight:600}
+.sils{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sils .opt{align-items:center;padding:10px 6px}
+.sils svg{width:100%;max-width:90px;height:auto}
+.tabs{display:flex;gap:6px;background:var(--card);padding:4px;border-radius:12px}
+.tabs button{flex:1;border:0;border-radius:9px;min-height:44px;background:transparent;color:var(--mute);font-weight:700;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--y);color:var(--bg)}
+.tabsnav{display:flex;gap:6px;background:var(--card);padding:4px;border-radius:14px;position:sticky;top:6px;z-index:5}
+.tabsnav button{flex:1;border:0;border-radius:10px;min-height:46px;background:transparent;color:var(--mute);font-weight:800;font-size:14px;padding:0 4px;cursor:pointer}
+.tabsnav button.on{background:var(--y);color:var(--bg)}
+.anim{position:relative;aspect-ratio:3/2;border-radius:14px;overflow:hidden;background:#fff}
+.anim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.anim img.b{animation:flip 1.8s steps(1) infinite}
+@keyframes flip{0%{opacity:0}50%{opacity:1}}
+.exh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.exh b{font-size:18px;line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;gap:6px}.meta span{background:#26262A;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.sets{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.sets.nw{grid-template-columns:40px minmax(0,1fr)}
+.sets .h{font-size:12px;color:var(--mute);font-weight:700}
+.sets input{min-height:46px;font-size:16px}
+.sug{background:#2A2410;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4}
+.daylist{display:flex;flex-direction:column;gap:10px}
+.dayb{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:16px;border-radius:16px;border:2px solid var(--line);background:var(--card);cursor:pointer;min-height:64px}
+.dayb .wd{font-family:Anton,Impact,sans-serif;font-size:22px;color:var(--y);min-width:52px}
+.dayb span{font-size:13px;color:var(--mute)}
+.link{background:none;border:0;color:var(--y);font-weight:700;font-size:14px;cursor:pointer;padding:6px 0;text-align:left}
+.cues{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:#DADAD5}
+.banner{background:var(--o);color:var(--bg);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14px}
+footer{max-width:640px;margin:0 auto;padding:0 18px 30px;font-size:12px;color:#8C8C8C;text-align:center;line-height:1.6}
+footer button{background:none;border:0;color:var(--y);font-size:12px;text-decoration:underline;cursor:pointer;padding:4px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;display:none}
+</style>
+<header class="top">
+  <button class="logo" id="logo" type="button">FACTUS</button>
+  <div style="display:flex;gap:8px">
+    <div class="tg" id="unitTg"><button type="button" data-u="kg">KG</button><button type="button" data-u="lb">LB</button></div>
+    <div class="tg" id="langTg"><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button></div>
+  </div>
+</header>
+<main id="app"><p>Cargando Factus…</p></main>
+<footer id="foot"></footer>
+<div class="toast" id="toast"></div>
+<script>
+{
+const SVG={factus:`<svg viewBox="0 0 240 240" aria-hidden="true"><ellipse cx="120" cy="228" rx="62" ry="7" fill="#000000" opacity="0.35"></ellipse><rect x="97" y="176" width="18" height="38" rx="8" fill="#FFD21F"></rect><rect x="125" y="176" width="18" height="38" rx="8" fill="#FFD21F"></rect><rect x="89" y="207" width="30" height="15" rx="7" fill="#F5F3EE"></rect><rect x="121" y="207" width="30" height="15" rx="7" fill="#F5F3EE"></rect><rect x="89" y="216" width="30" height="4" fill="#111111"></rect><rect x="121" y="216" width="30" height="4" fill="#111111"></rect><path d="M86 156 H154 L158 190 H125 L120 178 L115 190 H82 Z" fill="#2A2A2D"></path><rect x="150" y="160" width="4" height="28" fill="#FFD21F"></rect><path d="M84 96 L50 104 L44 64" fill="none" stroke="#FFD21F" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="63" cy="91" r="15" fill="#FFD21F"></circle><path d="M56 86 Q63 80 70 86" fill="none" stroke="#D9A800" stroke-width="3" stroke-linecap="round"></path><circle cx="43" cy="56" r="14" fill="#FFD21F"></circle><path d="M36 74 L52 72" stroke="#111111" stroke-width="7" stroke-linecap="round"></path><path d="M156 96 L182 70 L194 36" fill="none" stroke="#FFD21F" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="174" cy="80" r="15" fill="#FFD21F"></circle><path d="M167 84 Q172 76 180 78" fill="none" stroke="#D9A800" stroke-width="3" stroke-linecap="round"></path><circle cx="196" cy="28" r="15" fill="#FFD21F"></circle><path d="M186 22 L183 12 M193 17 L192 6 M201 17 L203 7" stroke="#FFD21F" stroke-width="6" stroke-linecap="round"></path><path d="M216 22 Q222 30 216 38 M224 16 Q233 30 224 44" fill="none" stroke="#FFD21F" stroke-width="3" stroke-linecap="round" opacity="0.6"></path><path d="M78 100 Q76 82 96 80 H144 Q164 82 162 100 L152 160 Q120 172 88 160 Z" fill="#FFD21F"></path><path d="M98 106 Q109 118 120 106 Q131 118 142 106" fill="none" stroke="#D9A800" stroke-width="3.5" stroke-linecap="round"></path><rect x="107" y="122" width="11" height="9" rx="3" fill="#D9A800"></rect><rect x="122" y="122" width="11" height="9" rx="3" fill="#D9A800"></rect><rect x="107" y="135" width="11" height="9" rx="3" fill="#D9A800"></rect><rect x="122" y="135" width="11" height="9" rx="3" fill="#D9A800"></rect><circle cx="120" cy="56" r="36" fill="#FFD21F"></circle><rect x="84" y="34" width="72" height="13" rx="5" fill="#111111"></rect><path d="M154 38 L172 30 L168 44 Z" fill="#111111"></path><text x="114" y="45" font-family="Anton, Impact, sans-serif" font-size="11" fill="#FFD21F">F</text><path d="M98 57 Q105 52 112 56" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"></path><path d="M128 56 Q135 52 142 57" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"></path><ellipse cx="106" cy="67" rx="5.5" ry="7" fill="#111111"></ellipse><ellipse cx="134" cy="67" rx="5.5" ry="7" fill="#111111"></ellipse><circle cx="108" cy="64" r="2" fill="#F5F3EE"></circle><circle cx="136" cy="64" r="2" fill="#F5F3EE"></circle><ellipse cx="96" cy="79" rx="6" ry="4" fill="#FF9A1F" opacity="0.7"></ellipse><ellipse cx="144" cy="79" rx="6" ry="4" fill="#FF9A1F" opacity="0.7"></ellipse><path d="M104 77 Q120 98 136 77 Z" fill="#111111"></path><ellipse cx="120" cy="87" rx="7" ry="3.5" fill="#FF7A1A"></ellipse></svg>`,factia:`<svg viewBox="0 0 240 240" aria-hidden="true"><ellipse cx="120" cy="228" rx="54" ry="7" fill="#000000" opacity="0.35"></ellipse><path d="M150 36 Q184 40 180 80 Q178 104 160 112 Q170 82 150 56 Z" fill="#FF7A1A"></path><circle cx="154" cy="38" r="8" fill="#F5F3EE"></circle><rect x="99" y="160" width="17" height="52" rx="8" fill="#2A2A2D"></rect><rect x="124" y="160" width="17" height="52" rx="8" fill="#2A2A2D"></rect><rect x="137" y="168" width="3" height="38" fill="#FF7A1A"></rect><path d="M98 150 H142 L150 172 H90 Z" fill="#2A2A2D"></path><rect x="92" y="207" width="27" height="15" rx="7" fill="#F5F3EE"></rect><rect x="121" y="207" width="27" height="15" rx="7" fill="#F5F3EE"></rect><rect x="92" y="216" width="27" height="4" fill="#FF7A1A"></rect><rect x="121" y="216" width="27" height="4" fill="#FF7A1A"></rect><path d="M94 98 L72 126 L98 142" fill="none" stroke="#FFD21F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><path d="M146 98 L170 74 L180 44" fill="none" stroke="#FFD21F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="182" cy="38" r="10" fill="#FFD21F"></circle><path d="M175 33 L172 25 M181 29 L180 20 M187 30 L189 22" stroke="#FFD21F" stroke-width="4" stroke-linecap="round"></path><path d="M176 52 L186 50" stroke="#FF7A1A" stroke-width="5" stroke-linecap="round"></path><path d="M199 32 Q205 40 199 48 M207 26 Q216 40 207 54" fill="none" stroke="#FFD21F" stroke-width="3" stroke-linecap="round" opacity="0.6"></path><path d="M92 100 Q90 86 104 84 H136 Q150 86 148 100 Q146 120 138 132 Q146 144 146 156 Q120 164 94 156 Q94 144 102 132 Q94 120 92 100 Z" fill="#FFD21F"></path><path d="M94 96 Q120 88 146 96 L144 118 Q120 124 96 118 Z" fill="#2A2A2D"></path><path d="M96 116 Q120 122 144 116" fill="none" stroke="#FF7A1A" stroke-width="3"></path><circle cx="120" cy="140" r="1.8" fill="#D9A800"></circle><circle cx="120" cy="58" r="35" fill="#FFD21F"></circle><path d="M85 58 Q84 22 120 20 Q156 22 155 58 Q148 40 120 39 Q94 40 85 58 Z" fill="#FF7A1A"></path><path d="M88 52 Q86 66 90 78" fill="none" stroke="#FF7A1A" stroke-width="5" stroke-linecap="round"></path><rect x="87" y="37" width="66" height="9" rx="4.5" fill="#F5F3EE"></rect><circle cx="86" cy="72" r="3" fill="#FF7A1A"></circle><circle cx="154" cy="72" r="3" fill="#FF7A1A"></circle><path d="M99 58 Q105 54 111 57" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"></path><path d="M129 57 Q135 54 141 58" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round"></path><ellipse cx="106" cy="68" rx="5.5" ry="7" fill="#111111"></ellipse><ellipse cx="134" cy="68" rx="5.5" ry="7" fill="#111111"></ellipse><circle cx="108" cy="65" r="2" fill="#F5F3EE"></circle><circle cx="136" cy="65" r="2" fill="#F5F3EE"></circle><path d="M101 63 L96 60 M100 66 L95 65 M139 63 L144 60 M140 66 L145 65" stroke="#111111" stroke-width="2.2" stroke-linecap="round"></path><ellipse cx="96" cy="80" rx="6" ry="4" fill="#FF8FA3" opacity="0.6"></ellipse><ellipse cx="144" cy="80" rx="6" ry="4" fill="#FF8FA3" opacity="0.6"></ellipse><path d="M107 79 Q120 94 133 79 Z" fill="#111111"></path><ellipse cx="120" cy="87" rx="5.5" ry="2.8" fill="#FF7A1A"></ellipse></svg>`};
+const KEY='factus_v1';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+const saveLS=()=>{try{localStorage.setItem(KEY,JSON.stringify(S.saved))}catch(e){}};
+const S={saved:Object.assign({coach:'factus',lang:'es',units:'kg',p:null},load()),step:'home',d:{},bfTab:'tape',err:''};
+const T={es:{
+hi:n=>`¡Hola! Soy ${n}. Te voy a enseñar, paso a paso, cuánto comer y cómo entrenar para tu cuerpo.`,
+who:'¿Quién quieres que te acompañe?',slogan:'COME BIEN.<br>ENTRENA CON PLAN.',start:'EMPEZAR',seePlan:'VER MI PLAN',redo:'Calcular de nuevo',
+backupIn:'Ya tengo un respaldo: importarlo',free:'Gratis y sin cuenta: tus datos se quedan en este dispositivo.',
+by:'Creada por Santiago Salazar Ceballos, coach certificado.',guide:'Es una guía, no reemplaza a un médico o nutricionista.',terms:'Términos y condiciones',
+termsT:'ANTES DE EMPEZAR',termsB:['Factus es una guía educativa gratuita sobre nutrición y ejercicio. No es consejo médico ni reemplaza a un médico, nutricionista o entrenador que te vea en persona.','Los cálculos son estimaciones basadas en fórmulas científicas y pueden no aplicar a tu caso. Úsalos bajo tu propia responsabilidad.','Santiago Salazar Ceballos no se hace responsable por el uso que le des a esta información ni por sus resultados.','Tus datos (peso, medidas, comidas) se guardan solo en este dispositivo. Factus no los envía a ningún servidor ni los comparte. Si borras los datos del navegador, se pierden: usa el respaldo.','Para saber a cuántas personas llega Factus, contamos las visitas de forma anónima con GoatCounter (página visitada, país, sitio de origen, tipo de navegador y tamaño de pantalla), sin cookies. Nunca incluye tu peso, tus medidas ni tus comidas.','Contacto: santiago.salazarce@gmail.com'],
+accept:'Leí y acepto los términos',cont:'CONTINUAR',back:'Atrás',
+healthT:'TU SALUD PRIMERO',healthS:'Cinco preguntas rápidas para saber si Factus es para ti.',
+sex:'Sexo',male:'Hombre',female:'Mujer',age:'Edad',years:'años',
+preg:'¿Estás embarazada o lactando?',eat:'¿Tienes o has tenido un trastorno de la conducta alimentaria (anorexia, bulimia, atracones)?',yes:'Sí',no:'No',
+cond:'¿Tienes alguna de estas condiciones?',conds:['Diabetes','Hipertensión','Enfermedad del corazón','Enfermedad renal o hepática','Problemas de tiroides','Lesión o cirugía reciente','Otra condición médica'],none:'No tengo ninguna de estas condiciones',
+blockT:'POR AHORA, FACTUS NO ES PARA TI',
+blockMinor:'Factus está hecho para mayores de 18 años. En tu etapa, el cuerpo todavía está creciendo y lo mejor es que un médico o nutricionista te acompañe.',
+blockPreg:'En el embarazo y la lactancia tu cuerpo necesita más energía, no menos. Un médico o nutricionista puede darte un plan seguro para esta etapa.',
+blockEat:'Contar calorías puede hacerle daño a alguien que ha vivido un trastorno de la conducta alimentaria. Te recomiendo hablar con un profesional de salud mental o tu médico. No tienes que pasar por esto solo.',
+condNote:'Como tienes una condición de salud, consulta a un profesional antes de empezar. Si sigues, Factus usará límites más suaves para cuidarte.',condGo:'Entiendo, quiero seguir',
+dataT:'TUS DATOS',weight:'Peso',height:'Estatura',ft:'pies',inch:'pulgadas',
+act:'¿Cómo es tu día a día?',acts:[['Sedentario','Oficina o casa, caminas poco'],['Ligeramente activo','Caminas algo o haces tareas de pie'],['Activo','Pasas mucho tiempo de pie o caminando'],['Muy activo','Trabajo físico pesado']],
+days:'¿Cuántos días a la semana vas a entrenar?',daysH:'De 2 a 6. Con 1 día el músculo recibe poco estímulo; con 7 no le queda tiempo para recuperarse, que es cuando crece.',
+goal:'¿Cuál es tu objetivo?',goals:[['Bajar grasa','Perder grasa cuidando el músculo'],['Aumentar masa muscular','Ganar músculo con la menor grasa posible']],
+level:'¿Cuánta experiencia tienes entrenando?',levels:[['Principiante','Nunca o menos de 6 meses'],['Intermedio','6 meses a 2 años'],['Avanzado','Más de 2 años']],
+rate:'¿A qué ritmo quieres ir?',rates:[['Moderado','0,7% de tu peso por semana. Más fácil de sostener.'],['Rápido','1% de tu peso por semana. Más exigente.']],
+fatT:'TU % DE GRASA',fatS:'No tiene que ser exacto: ajusta el cálculo, pero lo que más importa es tu progreso.',
+tabTape:'Con cinta',tabPic:'Con fotos',tabNo:'No sé',
+tapeH:'Mide con una cinta métrica, sin apretar, de pie y relajado.',neck:'Cuello',neckH:'Justo debajo de la manzana de Adán.',waist:'Cintura',waistH:'Hombres: a la altura del ombligo. Mujeres: en la parte más estrecha.',hip:'Cadera',hipH:'En la parte más ancha de los glúteos.',
+picH:'Escoge la silueta que más se parece a ti hoy.',noH:'Lo estimamos con tu peso, estatura, edad y sexo. Es menos preciso, pero sirve para empezar.',
+tgt:'¿A qué % de grasa te gustaría llegar?',tgtH:'Opcional. Si no sabes, usamos uno saludable.',
+calc:'CALCULAR MI PLAN',
+resT:'TU PLAN',eat2:'COME AL DÍA',kcal:'KCAL',maint:m=>`Tu mantenimiento: ${m} kcal`,
+P:'Proteína',C:'Carbohidratos',F:'Grasas',fib:'Fibra',water:'Agua',lday:'litros al día',gday:'g al día',
+weekL:'por semana, sin afanes',toGoal:'de grasa para llegar a tu meta',weeks:'SEM',months:'MESES',approx:'estimado',
+mGain:'al mes de peso',muscleOf:s=>`de eso, cerca de ${s} sería músculo`,
+fLose:'Esto es una guía. Anota todo lo que comes, con honestidad, y en 2 semanas revisamos cómo vas.',
+fGain:'Para ganar músculo necesitas comer un poco más y entrenar fuerte. En 2 semanas revisamos cómo vas.',
+capN:'Tu ritmo pedía un déficit muy grande, así que lo limité para cuidar tu músculo y tu energía.',
+floorN:'No vamos a bajar de las calorías mínimas seguras, así que tu ritmo será un poco más lento.',
+carbN:'Vamos un poco más despacio para que tengas suficiente energía (carbohidratos) para entrenar.',
+condN:'Como tienes una condición de salud, usé límites más suaves. Consulta con tu médico.',
+doneN:'Ya estás en tu meta o por debajo. Puedes elegir mantener o subir masa muscular.',
+how:'Cómo lo calculamos',hTmb:'Metabolismo basal (Müller)',hFac:'Factor de actividad (Helms)',hMaint:'Mantenimiento',hAdj:'Ajuste diario',hBf:'% de grasa usado',hLean:'Masa magra',
+soon:'Muy pronto: el registro de comidas.',
+bk:'Respaldo',bkH:'Guarda una copia de tus datos para no perderlos o pasarlos a otro dispositivo.',copy:'Copiar respaldo',dl:'Descargar archivo',paste:'Pega aquí tu respaldo',imp:'Importar',copied:'¡Copiado!',impOk:'¡Respaldo importado!',impBad:'Ese respaldo no es válido.',
+fill:'Completa los datos marcados.',
+tabPlan:'Plan',tabRt:'Rutina',
+rsT:'ARMEMOS TU RUTINA',where:'¿Dónde vas a entrenar?',places:[['Gimnasio','Máquinas, barras y mancuernas'],['Casa con mancuernas o bandas','Un par de mancuernas o bandas elásticas'],['Casa sin equipo','Solo tu peso corporal, una silla y una mesa']],
+mins:'¿Cuánto tiempo tienes por sesión?',build:'ARMAR MI RUTINA',
+rtT:'TU RUTINA',rtS:(d,m)=>`${d} días por semana · ${m} min por sesión`,change:'Cambiar lugar o tiempo',
+week:n=>`Semana ${n}`,deload:'Semana de descarga: haz la mitad de las series con el mismo peso. Tu cuerpo se recupera y vuelves más fuerte.',
+warm:'Calienta 5 min (caminar, bici o movilidad) y haz 1–2 series de aproximación con poco peso en el primer ejercicio.',
+cardioT:'Cardio de la semana',cardioN:'En días sin pesas o después de entrenar. El cardio nunca pasa de la mitad del tiempo de pesas.',
+steps:'Meta diaria: 7.000 a 10.000 pasos.',
+cWalk:'3 × caminar 20–30 min a paso rápido (esfuerzo 4–5 de 10)',cMod:'2 × bici, elíptica o caminar en inclinación 25–35 min (esfuerzo 5–6 de 10)',cHiit:'1 × intervalos 15 min: 30 s fuerte (8 de 10) + 90 s suave, 6 veces',cGain:'2 × caminar o bici suave 20 min (opcional, por salud)',
+wd:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],
+dn:{FA:'Cuerpo completo A',FB:'Cuerpo completo B',FC:'Cuerpo completo C',UA:'Torso A',UB:'Torso B',LA:'Pierna A',LB:'Pierna B',PU:'Empuje',PL:'Tirón',PU2:'Empuje B',PL2:'Tirón B'},
+exs:n=>`${n} ejercicios`,sets:'series',reps:'reps',rest:'Descanso',rir:['Deja 2–3 repeticiones en reserva','Deja 1–2 repeticiones en reserva','0–2 en reserva; la última serie puede ir al fallo'],
+tech:'Ver técnica',swap:'Cambiar ejercicio',set:'Serie',kgH:u=>`Peso (${u})`,repsH:'Reps',secH:'Segundos',
+saveW:'GUARDAR ENTRENAMIENTO',saved:'¡Entrenamiento guardado! Buen trabajo.',backW:'Volver a la semana',
+sFirst:'Primera vez: escoge un peso con el que llegues al rango dejando 2–3 repeticiones en reserva.',
+sUp:w=>`¡Completaste todo! Hoy sube a ${w}.`,sSame:w=>`Mantén ${w} y busca 1 repetición más que la vez pasada.`,sDown:w=>`Te costó dos veces seguidas: baja a ${w} y vuelve a subir poco a poco.`,
+sBwUp:n=>`¡Dominaste este ejercicio! Prueba la versión más difícil: ${n}.`,sBw:'Intenta 1–2 repeticiones más que la vez pasada.',sTime:'Cuando completes todas las series, suma 5–10 segundos.',
+side:'por lado',
+
+},en:{
+hi:n=>`Hi! I'm ${n}. I'll teach you, step by step, how much to eat and how to train for your body.`,
+who:'Who do you want as your coach?',slogan:'EAT WELL.<br>TRAIN WITH A PLAN.',start:'START',seePlan:'SEE MY PLAN',redo:'Calculate again',
+backupIn:'I have a backup: import it',free:'Free and no account: your data stays on this device.',
+by:'Created by Santiago Salazar Ceballos, certified coach.',guide:'It is a guide, not a replacement for a doctor or dietitian.',terms:'Terms and conditions',
+termsT:'BEFORE WE START',termsB:['Factus is a free educational guide on nutrition and exercise. It is not medical advice and does not replace a doctor, dietitian or trainer who sees you in person.','Results are estimates based on scientific formulas and may not apply to you. Use them at your own risk.','Santiago Salazar Ceballos is not responsible for how you use this information or its results.','Your data (weight, measurements, meals) is stored only on this device. Factus does not send it to any server or share it. If you clear your browser data it is lost: use the backup.','To know how many people Factus reaches, we count visits anonymously with GoatCounter (page visited, country, referring site, browser type and screen size), without cookies. It never includes your weight, measurements or meals.','Contact: santiago.salazarce@gmail.com'],
+accept:'I have read and accept the terms',cont:'CONTINUE',back:'Back',
+healthT:'HEALTH FIRST',healthS:'Five quick questions to know if Factus is right for you.',
+sex:'Sex',male:'Male',female:'Female',age:'Age',years:'years',
+preg:'Are you pregnant or breastfeeding?',eat:'Do you have or have you had an eating disorder (anorexia, bulimia, binge eating)?',yes:'Yes',no:'No',
+cond:'Do you have any of these conditions?',conds:['Diabetes','High blood pressure','Heart disease','Kidney or liver disease','Thyroid problems','Recent injury or surgery','Other medical condition'],none:'I have none of these conditions',
+blockT:'FACTUS IS NOT FOR YOU RIGHT NOW',
+blockMinor:'Factus is made for people 18 and older. Your body is still growing, so it is best to have a doctor or dietitian guide you.',
+blockPreg:'During pregnancy and breastfeeding your body needs more energy, not less. A doctor or dietitian can give you a safe plan for this stage.',
+blockEat:'Counting calories can hurt someone who has lived with an eating disorder. Please talk to a mental health professional or your doctor. You do not have to go through this alone.',
+condNote:'Since you have a health condition, check with a professional before starting. If you continue, Factus will use gentler limits to take care of you.',condGo:'I understand, continue',
+dataT:'YOUR DATA',weight:'Weight',height:'Height',ft:'feet',inch:'inches',
+act:'What is your day like?',acts:[['Sedentary','Office or home, little walking'],['Lightly active','Some walking or standing tasks'],['Active','On your feet or walking a lot'],['Very active','Heavy physical work']],
+days:'How many days a week will you train?',daysH:'From 2 to 6. With 1 day the muscle gets little stimulus; with 7 it has no time to recover, which is when it grows.',
+goal:'What is your goal?',goals:[['Lose fat','Lose fat while keeping muscle'],['Build muscle','Gain muscle with as little fat as possible']],
+level:'How much training experience do you have?',levels:[['Beginner','Never or under 6 months'],['Intermediate','6 months to 2 years'],['Advanced','More than 2 years']],
+rate:'How fast do you want to go?',rates:[['Moderate','0.7% of your weight per week. Easier to sustain.'],['Fast','1% of your weight per week. More demanding.']],
+fatT:'YOUR BODY FAT %',fatS:'It does not need to be exact: it fine-tunes the math, but your progress matters most.',
+tabTape:'Tape',tabPic:'Pictures',tabNo:'Not sure',
+tapeH:'Use a measuring tape, snug but not tight, standing relaxed.',neck:'Neck',neckH:'Just below the Adam’s apple.',waist:'Waist',waistH:'Men: at the navel. Women: at the narrowest point.',hip:'Hips',hipH:'At the widest part of the glutes.',
+picH:'Pick the silhouette that looks most like you today.',noH:'We estimate it from your weight, height, age and sex. Less precise, but good to start.',
+tgt:'What body fat % would you like to reach?',tgtH:'Optional. If unsure, we use a healthy one.',
+calc:'CALCULATE MY PLAN',
+resT:'YOUR PLAN',eat2:'EAT PER DAY',kcal:'KCAL',maint:m=>`Your maintenance: ${m} kcal`,
+P:'Protein',C:'Carbohydrates',F:'Fat',fib:'Fiber',water:'Water',lday:'liters a day',gday:'g a day',
+weekL:'per week, no rush',toGoal:'of fat to reach your goal',weeks:'WK',months:'MO',approx:'estimated',
+mGain:'of weight per month',muscleOf:s=>`about ${s} of that would be muscle`,
+fLose:'This is a guide. Log everything you eat, honestly, and in 2 weeks we check how it’s going.',
+fGain:'To build muscle you need to eat a bit more and train hard. In 2 weeks we check how it’s going.',
+capN:'Your pace needed a very large deficit, so I limited it to protect your muscle and energy.',
+floorN:'We won’t go below the safe minimum calories, so your pace will be a bit slower.',
+carbN:'We’ll go a bit slower so you have enough energy (carbs) to train.',
+condN:'Since you have a health condition, I used gentler limits. Check with your doctor.',
+doneN:'You are already at or below your goal. You can choose to maintain or build muscle.',
+how:'How we calculated it',hTmb:'Basal metabolism (Müller)',hFac:'Activity factor (Helms)',hMaint:'Maintenance',hAdj:'Daily adjustment',hBf:'Body fat % used',hLean:'Lean mass',
+soon:'Coming soon: your meal log.',
+bk:'Backup',bkH:'Save a copy of your data so you don’t lose it or to move it to another device.',copy:'Copy backup',dl:'Download file',paste:'Paste your backup here',imp:'Import',copied:'Copied!',impOk:'Backup imported!',impBad:'That backup is not valid.',
+fill:'Fill in the highlighted fields.',
+tabPlan:'Plan',tabRt:'Workout',
+rsT:'LET’S BUILD YOUR WORKOUT',where:'Where will you train?',places:[['Gym','Machines, barbells and dumbbells'],['Home with dumbbells or bands','A pair of dumbbells or resistance bands'],['Home, no equipment','Just your bodyweight, a chair and a table']],
+mins:'How much time do you have per session?',build:'BUILD MY WORKOUT',
+rtT:'YOUR WORKOUT',rtS:(d,m)=>`${d} days a week · ${m} min per session`,change:'Change place or time',
+week:n=>`Week ${n}`,deload:'Deload week: do half the sets with the same weight. Your body recovers and you come back stronger.',
+warm:'Warm up 5 min (walk, bike or mobility) and do 1–2 light ramp-up sets on the first exercise.',
+cardioT:'Cardio this week',cardioN:'On non-lifting days or after training. Cardio never exceeds half your lifting time.',
+steps:'Daily goal: 7,000 to 10,000 steps.',
+cWalk:'3 × brisk walk 20–30 min (effort 4–5 of 10)',cMod:'2 × bike, elliptical or incline walk 25–35 min (effort 5–6 of 10)',cHiit:'1 × intervals 15 min: 30 s hard (8 of 10) + 90 s easy, 6 times',cGain:'2 × easy walk or bike 20 min (optional, for health)',
+wd:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+dn:{FA:'Full body A',FB:'Full body B',FC:'Full body C',UA:'Upper A',UB:'Upper B',LA:'Lower A',LB:'Lower B',PU:'Push',PL:'Pull',PU2:'Push B',PL2:'Pull B'},
+exs:n=>`${n} exercises`,sets:'sets',reps:'reps',rest:'Rest',rir:['Leave 2–3 reps in reserve','Leave 1–2 reps in reserve','0–2 in reserve; last set can go to failure'],
+tech:'See technique',swap:'Swap exercise',set:'Set',kgH:u=>`Weight (${u})`,repsH:'Reps',secH:'Seconds',
+saveW:'SAVE WORKOUT',saved:'Workout saved! Great job.',backW:'Back to the week',
+sFirst:'First time: pick a weight that gets you into the range with 2–3 reps in reserve.',
+sUp:w=>`You completed everything! Go up to ${w} today.`,sSame:w=>`Keep ${w} and aim for 1 more rep than last time.`,sDown:w=>`It was hard twice in a row: drop to ${w} and build back up.`,
+sBwUp:n=>`You mastered this one! Try the harder version: ${n}.`,sBw:'Aim for 1–2 more reps than last time.',sTime:'When you complete every set, add 5–10 seconds.',
+side:'per side',
+
+}};
+const t=k=>T[S.saved.lang][k];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>Number(n).toLocaleString(S.saved.lang==='es'?'es-CO':'en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const LB=2.20462,IN=2.54;
+const wU=kg=>S.saved.units==='lb'?kg*LB:kg;
+const wL=()=>S.saved.units==='lb'?'lb':'kg';
+const toast=m=>{const e=document.getElementById('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)};
+const coachName=()=>S.saved.coach==='factia'?'Factia':'Factus';
+const mini=()=>`<div class="m">${SVG[S.saved.coach]}</div>`;
+const say=(txt,y)=>`<div class="coachrow">${mini()}<p class="bub${y?' y':''}">${txt}</p></div>`;
+const steps=n=>`<div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+const opts=(name,list,val,cls='')=>`<div class="pick ${cls}">${list.map((o,i)=>`<button type="button" class="opt${val===i?' on':''}" data-set="${name}" data-v="${i}"><b>${esc(o[0])}</b>${o[1]?`<span>${esc(o[1])}</span>`:''}</button>`).join('')}</div>`;
+
+function sil(sex,i){
+  const w=[20,25,30,35,41,47][i],h=sex==='m'?[22,25,28,31,35,39][i]:[27,30,33,36,40,44][i];
+  const sh=sex==='m'?34+i*2:28+i*2;
+  return `<svg viewBox="0 0 120 200" aria-hidden="true"><circle cx="60" cy="24" r="14" fill="#F5F3EE"/>
+  <path d="M${60-sh} 50 Q60 42 ${60+sh} 50 L${60+w+4} 100 Q60 ${104+i*2} ${60-w-4} 100 Z" fill="#FFD21F"/>
+  <path d="M${60-w-4} 100 Q60 ${104+i*2} ${60+w+4} 100 L${60+h} 128 Q60 134 ${60-h} 128 Z" fill="#E6BC00"/>
+  <path d="M${60-sh} 52 L${60-sh-8-i} 120" stroke="#FFD21F" stroke-width="${9+i}" stroke-linecap="round"/>
+  <path d="M${60+sh} 52 L${60+sh+8+i} 120" stroke="#FFD21F" stroke-width="${9+i}" stroke-linecap="round"/>
+  <path d="M${60-h/2-2} 128 L${60-h/2} 190 M${60+h/2+2} 128 L${60+h/2} 190" stroke="#E6BC00" stroke-width="${13+i*1.5}" stroke-linecap="round"/></svg>`;
+}
+const SILV={m:[10,15,20,25,30,35],f:[18,22,26,30,35,40]};
+
+function calc(p){
+  const m=p.sex==='m'?1:0,hM=p.h/100,bmi=p.w/(hM*hM);
+  let bf=p.bf;
+  const mg=p.w*bf,mlg=p.w-mg;
+  const tmb=239*(0.05192*mlg+0.04036*mg+0.869*m-0.01181*p.age+2.992);
+  const fac=[1.3,1.5,1.7,1.9][p.act]+(p.days>=4?0.1:0);
+  const maint=tmb*fac;
+  const ref=bmi>=30?25*hM*hM:p.w;
+  const fl={};let kcal,P,fatPct,adj;
+  if(p.goal===0){
+    let r=p.rate===1?0.01:0.007; if(p.cond){r=Math.min(r,0.007);fl.cond=1}
+    let def=p.w*r*7700/7;const cap=(p.cond?0.2:0.3)*maint;
+    if(def>cap){def=cap;fl.cap=1}
+    kcal=maint-def;const floor=m?1500:1200;
+    if(kcal<floor){kcal=Math.min(maint,floor);fl.floor=1}
+    if(p.kadj){kcal+=p.kadj;if(kcal<maint-cap){kcal=maint-cap;fl.cap=1}if(kcal<floor){kcal=Math.min(maint,floor);fl.floor=1}}
+    P=bmi>=30?p.h:2.2*p.w;fatPct=0.2;
+  }else{
+    const rm=[0.0125,0.0075,0.005][p.level];
+    const sur=Math.min(500,Math.max(150,p.w*rm*7700/30));
+    kcal=Math.max(maint,maint+sur+(p.kadj||0));P=bmi>=30?p.h:1.6*p.w;fatPct=0.25;if(p.cond)fl.cond=1;
+  }
+  let F=Math.max(kcal*fatPct/9,0.5*ref),C=(kcal-4*P-9*F)/4;
+  if(C<2*ref){F=0.5*ref;C=(kcal-4*P-9*F)/4;if(C<2*ref){C=2*ref;kcal=4*P+9*F+4*C;if(p.goal===0)fl.carb=1}}
+  adj=kcal-maint;
+  const wk=adj*7/7700;
+  const out={tmb,fac,maint,kcal,P,F,C,adj,wk,fl,bf,mlg,mg,fib:14*kcal/1000,water:m?3.7:2.7};
+  if(p.goal===0){
+    const tg=p.tgt||(m?0.15:0.25);
+    const lose=mg-mlg*tg/(1-tg);
+    out.lose=lose;out.weeks=lose>0&&wk<0?lose/-wk:0;if(lose<=0)fl.done=1;
+  }else{
+    out.month=adj*30/7700;out.share=['50%','33%','25%'][p.level];
+  }
+  return out;
+}
+
+function bfFrom(d){
+  const s=d.sex;
+  if(d.bfTab==='tape'){
+    const k=S.saved.units==='lb'?IN:1;
+    const n=d.neck*k,wa=d.waist*k,hi=(d.hip||0)*k,h=d.h;
+    if(!(n>0&&wa>n&&h>0)||(s==='f'&&!(hi>0)))return null;
+    const v=s==='m'?495/(1.0324-0.19077*Math.log10(wa-n)+0.15456*Math.log10(h))-450:495/(1.29579-0.35004*Math.log10(wa+hi-n)+0.221*Math.log10(h))-450;
+    return Math.min(60,Math.max(3,v))/100;
+  }
+  if(d.bfTab==='pic')return d.sil==null?null:SILV[s][d.sil]/100;
+  const bmi=d.w/((d.h/100)**2);
+  return Math.min(55,Math.max(5,1.2*bmi+0.23*d.age-10.8*(s==='m'?1:0)-5.4))/100;
+}
+
+
+const EXD={"sq_bb": {"es": "Sentadilla con barra", "en": "Barbell squat", "k": "c", "inc": "lo", "ces": ["Barra sobre la espalda alta, pies al ancho de hombros.", "Baja controlado hasta que la cadera quede a la altura de las rodillas o más abajo, pecho arriba, y sube empujando el piso."], "cen": ["Bar on your upper back, feet shoulder-width.", "Lower under control until hips reach knee height or below, chest up, then drive the floor away."]}, "legpress": {"es": "Prensa de piernas", "en": "Leg press", "k": "c", "inc": "lo", "ces": ["Espalda pegada al respaldo, pies al ancho de hombros.", "Baja hasta que las rodillas queden cerca del pecho sin despegar la cadera y empuja sin bloquear las rodillas."], "cen": ["Back flat on the pad, feet shoulder-width.", "Lower until knees come near your chest without lifting hips, then press without locking knees."]}, "goblet": {"es": "Sentadilla goblet", "en": "Goblet squat", "k": "c", "inc": "lo", "ces": ["Sostén una mancuerna frente al pecho con ambas manos.", "Baja entre las rodillas con el torso recto y sube empujando con los talones."], "cen": ["Hold a dumbbell at your chest with both hands.", "Squat down between your knees with an upright torso and stand up through your heels."]}, "db_squat": {"es": "Sentadilla con mancuernas", "en": "Dumbbell squat", "k": "c", "inc": "lo", "ces": ["Una mancuerna en cada mano, brazos colgando.", "Baja como si te sentaras en una silla y sube sin redondear la espalda."], "cen": ["A dumbbell in each hand, arms hanging.", "Sit back and down as if into a chair and stand up without rounding your back."]}, "bw_squat": {"es": "Sentadilla con tu peso", "en": "Bodyweight squat", "k": "c", "inc": "bw", "ces": ["Pies al ancho de hombros, brazos al frente o en la nuca.", "Baja hasta donde puedas con buena postura (si cuesta, siéntate en una silla y levántate) y sube."], "cen": ["Feet shoulder-width, arms forward or behind your head.", "Go as low as you can with good posture (if hard, sit to a chair and stand) and rise."]}, "split_bw": {"es": "Sentadilla dividida", "en": "Split squat", "k": "c", "inc": "bw", "ces": ["Un pie adelante y otro atrás, torso recto.", "Baja la rodilla de atrás hacia el piso y sube con la pierna de adelante. Haz todas las de un lado y luego el otro."], "cen": ["One foot forward, one back, torso tall.", "Lower your back knee toward the floor and push up with the front leg. Do all reps on one side, then switch."]}, "lunge_bw": {"es": "Zancadas caminando", "en": "Walking lunges", "k": "c", "inc": "bw", "ces": ["Da un paso largo y baja hasta que ambas rodillas formen ángulo recto.", "Empuja con la pierna de adelante y avanza con la otra."], "cen": ["Take a long step and lower until both knees are at right angles.", "Push through the front leg and step forward with the other."]}, "split_db": {"es": "Sentadilla búlgara o dividida con mancuernas", "en": "Dumbbell split squat", "k": "c", "inc": "lo", "ces": ["Mancuernas a los lados, un pie adelante y otro atrás (o apoyado en un banco).", "Baja controlado y sube con la pierna de adelante."], "cen": ["Dumbbells at your sides, one foot forward and one back (or on a bench).", "Lower under control and rise with the front leg."]}, "lunge_db": {"es": "Zancadas con mancuernas", "en": "Dumbbell lunges", "k": "c", "inc": "lo", "ces": ["Mancuernas a los lados, da un paso largo al frente.", "Baja hasta casi tocar el piso con la rodilla de atrás y vuelve a la posición inicial."], "cen": ["Dumbbells at your sides, step forward.", "Lower until the back knee nearly touches the floor and return."]}, "stepup": {"es": "Subida al cajón con mancuernas", "en": "Dumbbell step-ups", "k": "c", "inc": "lo", "ces": ["Mancuernas a los lados frente a un banco o escalón firme.", "Sube apoyando todo el pie y empujando con esa pierna; baja controlado."], "cen": ["Dumbbells at your sides facing a sturdy bench or step.", "Step up pushing through the whole foot; step down under control."]}, "rdl": {"es": "Peso muerto rumano", "en": "Romanian deadlift", "k": "c", "inc": "lo", "ces": ["Barra frente a los muslos, rodillas un poco flexionadas.", "Lleva la cadera hacia atrás con la espalda recta hasta sentir los isquiotibiales y vuelve apretando glúteos."], "cen": ["Bar in front of your thighs, knees slightly bent.", "Push hips back with a flat back until you feel your hamstrings, then return squeezing your glutes."]}, "hipthrust": {"es": "Hip thrust con barra", "en": "Barbell hip thrust", "k": "c", "inc": "lo", "ces": ["Espalda alta apoyada en un banco, barra sobre la cadera.", "Sube la cadera hasta alinear el cuerpo, aprieta glúteos un segundo y baja."], "cen": ["Upper back on a bench, bar over your hips.", "Drive hips up until your body is straight, squeeze glutes for a second and lower."]}, "sldl_db": {"es": "Peso muerto rumano con mancuernas", "en": "Dumbbell Romanian deadlift", "k": "c", "inc": "lo", "ces": ["Mancuernas frente a los muslos, rodillas un poco flexionadas.", "Lleva la cadera atrás con la espalda recta, baja las mancuernas pegadas a las piernas y sube."], "cen": ["Dumbbells in front of your thighs, knees soft.", "Push hips back with a flat back, slide the weights down your legs and stand up."]}, "goodmorning_band": {"es": "Buenos días con banda", "en": "Band good morning", "k": "c", "inc": "lo", "ces": ["Pisa la banda y pásala por detrás del cuello.", "Inclina el torso con la espalda recta llevando la cadera atrás y sube apretando glúteos."], "cen": ["Stand on the band and loop it behind your neck.", "Hinge forward with a flat back, hips back, then stand up squeezing your glutes."]}, "bridge": {"es": "Puente de glúteo", "en": "Glute bridge", "k": "c", "inc": "bw", "ces": ["Acostado boca arriba, rodillas dobladas, pies en el piso.", "Sube la cadera apretando glúteos, sostén un segundo y baja."], "cen": ["Lie on your back, knees bent, feet flat.", "Lift your hips squeezing your glutes, hold a second and lower."]}, "bridge1": {"es": "Puente de glúteo a una pierna", "en": "Single-leg glute bridge", "k": "c", "inc": "bw", "ces": ["Como el puente, pero con una pierna estirada en el aire.", "Sube la cadera con la pierna apoyada sin girar el cuerpo."], "cen": ["Like the bridge, with one leg extended in the air.", "Lift your hips with the planted leg without twisting."]}, "legcurl": {"es": "Curl femoral acostado", "en": "Lying leg curl", "k": "i", "inc": "is", "ces": ["Acostado boca abajo en la máquina, rodillo sobre los tobillos.", "Lleva los talones hacia los glúteos y baja lento."], "cen": ["Lie face down, pad above your ankles.", "Curl your heels toward your glutes and lower slowly."]}, "legcurl_seat": {"es": "Curl femoral sentado", "en": "Seated leg curl", "k": "i", "inc": "is", "ces": ["Sentado en la máquina, rodillo detrás de los tobillos.", "Lleva los talones hacia abajo y atrás y regresa controlado."], "cen": ["Seated, pad behind your ankles.", "Pull your heels down and back, return under control."]}, "calf": {"es": "Elevación de talones de pie", "en": "Standing calf raise", "k": "i", "inc": "is", "ces": ["De pie en la máquina, puntas en el borde.", "Sube en puntas lo más alto posible y baja hasta estirar."], "cen": ["Stand in the machine, balls of your feet on the edge.", "Rise as high as you can and lower to a full stretch."]}, "calf_seat": {"es": "Elevación de talones sentado", "en": "Seated calf raise", "k": "i", "inc": "is", "ces": ["Sentado, rodillas bajo el soporte, puntas en la plataforma.", "Sube los talones y baja despacio."], "cen": ["Seated, knees under the pad, balls of feet on the platform.", "Raise your heels and lower slowly."]}, "calf_step": {"es": "Elevación de talones en un escalón", "en": "Calf raise on a step", "k": "i", "inc": "bw", "ces": ["Puntas en un escalón, apóyate en la pared.", "Sube en puntas y baja hasta estirar. Para más dificultad, una pierna a la vez o con una mancuerna."], "cen": ["Balls of your feet on a step, hand on a wall.", "Rise up and lower to a stretch. For more, one leg at a time or hold a dumbbell."]}, "bench": {"es": "Press de banca con barra", "en": "Barbell bench press", "k": "c", "inc": "up", "ces": ["Acostado, manos un poco más abiertas que los hombros, pies firmes.", "Baja la barra al pecho controlado y empuja hacia arriba."], "cen": ["Lie back, hands a bit wider than shoulders, feet planted.", "Lower the bar to your chest under control and press up."]}, "db_bench": {"es": "Press de banca con mancuernas", "en": "Dumbbell bench press", "k": "c", "inc": "up", "ces": ["Acostado en un banco, mancuernas a la altura del pecho.", "Empuja hacia arriba juntándolas un poco y baja controlado."], "cen": ["Lie on a bench, dumbbells at chest level.", "Press up bringing them slightly together and lower under control."]}, "machine_bench": {"es": "Press de pecho en máquina", "en": "Machine chest press", "k": "c", "inc": "up", "ces": ["Ajusta el asiento para que las manijas queden a la altura del pecho.", "Empuja al frente sin bloquear codos y regresa lento."], "cen": ["Set the seat so handles are at chest height.", "Press forward without locking elbows and return slowly."]}, "incline_db": {"es": "Press inclinado con mancuernas", "en": "Incline dumbbell press", "k": "c", "inc": "up", "ces": ["Banco inclinado, mancuernas a la altura del pecho alto.", "Empuja hacia arriba y baja controlado."], "cen": ["Incline bench, dumbbells at upper chest.", "Press up and lower under control."]}, "fly": {"es": "Aperturas con mancuernas", "en": "Dumbbell flyes", "k": "i", "inc": "is", "ces": ["Acostado, mancuernas arriba con codos un poco doblados.", "Abre los brazos en arco hasta sentir el pecho y vuelve a juntarlos."], "cen": ["Lie back, dumbbells up, elbows slightly bent.", "Open your arms in an arc until you feel your chest stretch and bring them back."]}, "floorpress": {"es": "Press en el piso con mancuernas", "en": "Dumbbell floor press", "k": "c", "inc": "up", "ces": ["Acostado en el piso, codos apoyados, mancuernas arriba.", "Baja hasta que los codos toquen el piso y empuja."], "cen": ["Lie on the floor, dumbbells up.", "Lower until your elbows touch the floor and press."]}, "band_bench": {"es": "Press de pecho con banda", "en": "Band chest press", "k": "c", "inc": "up", "ces": ["Pasa la banda por detrás de la espalda, una punta en cada mano.", "Empuja al frente estirando los brazos y regresa lento."], "cen": ["Loop the band behind your back, an end in each hand.", "Press forward to straight arms and return slowly."]}, "pushup_inc": {"es": "Flexiones inclinadas", "en": "Incline push-ups", "k": "c", "inc": "bw", "ces": ["Manos en una mesa, cama o pared, cuerpo recto.", "Baja el pecho hacia el apoyo y empuja. Entre más bajo el apoyo, más difícil."], "cen": ["Hands on a table, bed or wall, body straight.", "Lower your chest to the support and push. The lower the support, the harder."]}, "pushup": {"es": "Flexiones", "en": "Push-ups", "k": "c", "inc": "bw", "ces": ["Manos un poco más abiertas que los hombros, cuerpo recto de cabeza a talones.", "Baja el pecho casi al piso y empuja. Si cuesta, apoya las rodillas."], "cen": ["Hands a bit wider than shoulders, body straight head to heels.", "Lower your chest near the floor and push. If hard, drop to your knees."]}, "pushup_dec": {"es": "Flexiones con pies elevados", "en": "Decline push-ups", "k": "c", "inc": "bw", "ces": ["Pies sobre una silla o escalón, manos en el piso.", "Baja el pecho controlado y empuja. Trabaja más hombro y pecho alto."], "cen": ["Feet on a chair or step, hands on the floor.", "Lower your chest under control and push. Hits shoulders and upper chest more."]}, "pushup_tri": {"es": "Flexiones cerradas", "en": "Close-grip push-ups", "k": "i", "inc": "bw", "ces": ["Manos juntas bajo el pecho, codos pegados al cuerpo.", "Baja y empuja sintiendo la parte de atrás del brazo."], "cen": ["Hands close under your chest, elbows tucked.", "Lower and push, feeling the back of your arms."]}, "pulldown": {"es": "Jalón al pecho", "en": "Lat pulldown", "k": "c", "inc": "up", "ces": ["Agarre un poco más abierto que los hombros, muslos fijos bajo el soporte.", "Lleva la barra al pecho bajando los codos y sube controlado."], "cen": ["Grip a bit wider than shoulders, thighs under the pad.", "Pull the bar to your chest driving elbows down and return slowly."]}, "pulldown_close": {"es": "Jalón al pecho agarre cerrado", "en": "Close-grip pulldown", "k": "c", "inc": "up", "ces": ["Agarre cerrado, torso un poco inclinado atrás.", "Lleva la barra al pecho y sube lento."], "cen": ["Close grip, torso leaning back slightly.", "Pull to your chest and return slowly."]}, "pullup_band": {"es": "Dominadas asistidas con banda", "en": "Band-assisted pull-ups", "k": "c", "inc": "up", "ces": ["Engancha una banda a la barra y apoya en ella las rodillas o los pies.", "Sube hasta pasar la barbilla sobre la barra y baja completo."], "cen": ["Loop a band on the bar and put knees or feet in it.", "Pull until your chin clears the bar and lower fully."]}, "cable_row": {"es": "Remo sentado en polea", "en": "Seated cable row", "k": "c", "inc": "up", "ces": ["Sentado, pies apoyados, espalda recta.", "Lleva el agarre al abdomen juntando los omóplatos y regresa estirando los brazos."], "cen": ["Seated, feet braced, back straight.", "Pull the handle to your belly squeezing shoulder blades, then extend."]}, "row1": {"es": "Remo a una mano con mancuerna", "en": "One-arm dumbbell row", "k": "c", "inc": "up", "ces": ["Rodilla y mano apoyadas en un banco o silla, espalda recta.", "Lleva la mancuerna hacia la cadera y baja controlado."], "cen": ["Knee and hand on a bench or chair, back flat.", "Pull the dumbbell toward your hip and lower under control."]}, "row_bb": {"es": "Remo con barra inclinado", "en": "Bent-over barbell row", "k": "c", "inc": "up", "ces": ["Torso inclinado con la espalda recta, barra colgando.", "Lleva la barra al abdomen y baja controlado."], "cen": ["Hinge forward with a flat back, bar hanging.", "Row the bar to your belly and lower under control."]}, "row2": {"es": "Remo inclinado con dos mancuernas", "en": "Bent-over dumbbell row", "k": "c", "inc": "up", "ces": ["Torso inclinado, espalda recta, una mancuerna en cada mano.", "Lleva ambas hacia la cadera y baja controlado."], "cen": ["Hinge forward, back flat, a dumbbell in each hand.", "Row both toward your hips and lower."]}, "band_fly_back": {"es": "Aperturas posteriores con banda", "en": "Band reverse flyes", "k": "i", "inc": "is", "ces": ["Sostén la banda al frente con los brazos estirados.", "Ábrela hasta que toque el pecho juntando los omóplatos."], "cen": ["Hold the band in front with straight arms.", "Pull it apart to your chest squeezing your shoulder blades."]}, "inv_row": {"es": "Remo invertido (bajo una mesa)", "en": "Inverted row (under a table)", "k": "c", "inc": "bw", "ces": ["Acuéstate bajo una mesa firme y sujeta el borde, cuerpo recto.", "Lleva el pecho hacia la mesa y baja controlado. Pies más cerca = más fácil."], "cen": ["Lie under a sturdy table and grab the edge, body straight.", "Pull your chest to the table and lower. Feet closer = easier."]}, "superman": {"es": "Superman", "en": "Superman", "k": "i", "inc": "bw", "ces": ["Boca abajo, brazos estirados al frente.", "Levanta brazos y piernas a la vez, sostén 2 segundos y baja."], "cen": ["Face down, arms stretched forward.", "Lift arms and legs together, hold 2 seconds and lower."]}, "shpress_db": {"es": "Press de hombro con mancuernas", "en": "Dumbbell shoulder press", "k": "c", "inc": "up", "ces": ["Mancuernas a la altura de los hombros, de pie o sentado.", "Empuja hacia arriba sin arquear la espalda y baja controlado."], "cen": ["Dumbbells at shoulder height, standing or seated.", "Press overhead without arching your back and lower."]}, "shpress_m": {"es": "Press de hombro en máquina", "en": "Machine shoulder press", "k": "c", "inc": "up", "ces": ["Ajusta el asiento, manijas a la altura de los hombros.", "Empuja arriba sin bloquear codos y baja lento."], "cen": ["Set the seat, handles at shoulder height.", "Press up without locking elbows and lower slowly."]}, "shpress_seat": {"es": "Press de hombro sentado", "en": "Seated dumbbell press", "k": "c", "inc": "up", "ces": ["Sentado con la espalda apoyada, mancuernas a la altura de las orejas.", "Empuja arriba y baja controlado."], "cen": ["Seated with back support, dumbbells by your ears.", "Press up and lower under control."]}, "shpress_band": {"es": "Press de hombro con banda", "en": "Band shoulder press", "k": "c", "inc": "up", "ces": ["Pisa la banda y sujeta las puntas a la altura de los hombros.", "Empuja hacia arriba y baja lento."], "cen": ["Stand on the band, ends at shoulder height.", "Press overhead and lower slowly."]}, "lateral": {"es": "Elevaciones laterales", "en": "Lateral raises", "k": "i", "inc": "is", "ces": ["Mancuernas a los lados, codos un poco doblados.", "Sube los brazos hacia los lados hasta la altura de los hombros y baja lento."], "cen": ["Dumbbells at your sides, elbows soft.", "Raise your arms out to shoulder height and lower slowly."]}, "lateral_band": {"es": "Elevaciones laterales con banda", "en": "Band lateral raises", "k": "i", "inc": "is", "ces": ["Pisa la banda, una punta en cada mano.", "Sube los brazos hacia los lados hasta los hombros y baja lento."], "cen": ["Stand on the band, an end in each hand.", "Raise arms out to shoulder height and lower."]}, "facepull": {"es": "Face pull en polea", "en": "Cable face pull", "k": "i", "inc": "is", "ces": ["Polea alta con cuerda, agarre con pulgares hacia atrás.", "Lleva la cuerda hacia la cara abriendo los codos y regresa."], "cen": ["High cable with a rope, thumbs back.", "Pull toward your face flaring your elbows, then return."]}, "revfly": {"es": "Aperturas posteriores con mancuernas", "en": "Reverse dumbbell flyes", "k": "i", "inc": "is", "ces": ["Torso inclinado, mancuernas colgando.", "Abre los brazos hacia los lados juntando los omóplatos y baja lento."], "cen": ["Hinge forward, dumbbells hanging.", "Raise arms out to the sides squeezing shoulder blades and lower."]}, "pullapart": {"es": "Separación de banda", "en": "Band pull-aparts", "k": "i", "inc": "is", "ces": ["Banda al frente a la altura del pecho, brazos estirados.", "Sepárala hasta tocar el pecho y regresa lento."], "cen": ["Band in front at chest height, arms straight.", "Pull it apart to your chest and return slowly."]}, "curl_bb": {"es": "Curl de bíceps con barra", "en": "Barbell curl", "k": "i", "inc": "is", "ces": ["De pie, barra con agarre por debajo, codos pegados.", "Sube la barra doblando los codos y baja lento."], "cen": ["Stand, underhand grip, elbows tucked.", "Curl the bar up and lower slowly."]}, "curl_db": {"es": "Curl de bíceps con mancuernas", "en": "Dumbbell curl", "k": "i", "inc": "is", "ces": ["Mancuernas a los lados, palmas al frente.", "Sube doblando los codos sin mover los hombros y baja lento."], "cen": ["Dumbbells at your sides, palms forward.", "Curl up without moving your shoulders and lower slowly."]}, "hammer": {"es": "Curl martillo", "en": "Hammer curls", "k": "i", "inc": "is", "ces": ["Mancuernas con las palmas mirándose.", "Sube doblando los codos y baja lento."], "cen": ["Dumbbells with palms facing each other.", "Curl up and lower slowly."]}, "curl_inc": {"es": "Curl inclinado con mancuernas", "en": "Incline dumbbell curl", "k": "i", "inc": "is", "ces": ["Sentado en banco inclinado, brazos colgando.", "Sube las mancuernas sin mover los codos y baja completo."], "cen": ["Seated on an incline bench, arms hanging.", "Curl up without moving elbows and lower fully."]}, "pushdown": {"es": "Extensión de tríceps en polea", "en": "Triceps pushdown", "k": "i", "inc": "is", "ces": ["Polea alta, codos pegados al cuerpo.", "Empuja hacia abajo hasta estirar los brazos y sube lento."], "cen": ["High cable, elbows at your sides.", "Push down to straight arms and return slowly."]}, "oh_rope": {"es": "Extensión de tríceps sobre la cabeza en polea", "en": "Overhead cable triceps extension", "k": "i", "inc": "is", "ces": ["De espaldas a la polea, cuerda detrás de la cabeza.", "Estira los brazos hacia adelante y arriba y regresa lento."], "cen": ["Face away from the cable, rope behind your head.", "Extend arms forward and up, then return slowly."]}, "oh_db": {"es": "Extensión de tríceps con mancuerna", "en": "Overhead dumbbell extension", "k": "i", "inc": "is", "ces": ["Sostén una mancuerna con ambas manos sobre la cabeza.", "Bájala detrás de la cabeza doblando los codos y súbela."], "cen": ["Hold one dumbbell overhead with both hands.", "Lower it behind your head and extend back up."]}, "kickback": {"es": "Patada de tríceps", "en": "Triceps kickback", "k": "i", "inc": "is", "ces": ["Torso inclinado, codo pegado al cuerpo.", "Estira el brazo hacia atrás y regresa lento."], "cen": ["Hinge forward, elbow tucked.", "Straighten your arm back and return slowly."]}, "dips_bench": {"es": "Fondos en silla", "en": "Bench dips", "k": "i", "inc": "bw", "ces": ["Manos en el borde de una silla firme, piernas al frente.", "Baja doblando los codos y sube. Rodillas dobladas = más fácil."], "cen": ["Hands on a sturdy chair edge, legs forward.", "Bend your elbows to lower and press up. Bent knees = easier."]}, "plank": {"es": "Plancha", "en": "Plank", "k": "i", "inc": "time", "ces": ["Antebrazos en el piso, cuerpo recto de cabeza a talones.", "Aprieta abdomen y glúteos sin dejar caer la cadera."], "cen": ["Forearms down, body straight head to heels.", "Brace abs and glutes without letting hips sag."]}, "deadbug": {"es": "Bicho muerto", "en": "Dead bug", "k": "i", "inc": "core", "ces": ["Boca arriba, brazos y piernas arriba.", "Baja un brazo y la pierna contraria sin despegar la espalda baja del piso, alterna."], "cen": ["On your back, arms and legs up.", "Lower one arm and the opposite leg without lifting your low back, alternate."]}, "pallof": {"es": "Press Pallof", "en": "Pallof press", "k": "i", "inc": "core", "ces": ["De lado a una polea o banda a la altura del pecho.", "Empuja al frente sin dejar que el cuerpo gire y regresa."], "cen": ["Stand side-on to a cable or band at chest height.", "Press forward without letting your body rotate, then return."]}, "revcrunch": {"es": "Crunch inverso", "en": "Reverse crunch", "k": "i", "inc": "core", "ces": ["Boca arriba, rodillas dobladas arriba.", "Lleva las rodillas al pecho despegando un poco la cadera y baja lento."], "cen": ["On your back, knees bent up.", "Bring knees to chest lifting hips slightly and lower slowly."]}},PAT={"squat": {"gym": ["sq_bb", "legpress", "goblet"], "home": ["goblet", "db_squat"], "bw": ["bw_squat", "split_bw", "lunge_bw"]}, "uni": {"gym": ["split_db", "lunge_db"], "home": ["split_db", "stepup", "lunge_db"], "bw": ["split_bw", "lunge_bw"]}, "hinge": {"gym": ["rdl", "hipthrust", "sldl_db"], "home": ["sldl_db", "goodmorning_band"], "bw": ["bridge", "bridge1"]}, "curl": {"gym": ["legcurl", "legcurl_seat"], "home": ["bridge1", "sldl_db"], "bw": ["bridge1", "bridge"]}, "calf": {"gym": ["calf", "calf_seat"], "home": ["calf_step"], "bw": ["calf_step"]}, "pushH": {"gym": ["bench", "db_bench", "machine_bench"], "home": ["floorpress", "band_bench"], "bw": ["pushup_inc", "pushup", "pushup_dec"]}, "pushI": {"gym": ["incline_db", "fly"], "home": ["band_bench", "fly"], "bw": ["pushup", "pushup_dec"]}, "pullV": {"gym": ["pulldown", "pullup_band", "pulldown_close"], "home": ["row1", "row2"], "bw": ["inv_row", "superman"]}, "pullH": {"gym": ["cable_row", "row1", "row_bb"], "home": ["row2", "row1", "band_fly_back"], "bw": ["inv_row", "superman"]}, "pushV": {"gym": ["shpress_db", "shpress_m"], "home": ["shpress_seat", "shpress_band"], "bw": ["pushup_dec", "pushup"]}, "lateral": {"gym": ["lateral"], "home": ["lateral", "lateral_band"], "bw": ["superman"]}, "rear": {"gym": ["facepull", "revfly"], "home": ["pullapart", "revfly"], "bw": ["superman"]}, "bi": {"gym": ["curl_bb", "hammer", "curl_inc"], "home": ["curl_db", "hammer"], "bw": ["inv_row"]}, "tri": {"gym": ["pushdown", "oh_rope"], "home": ["oh_db", "kickback"], "bw": ["dips_bench", "pushup_tri"]}, "core": {"gym": ["plank", "pallof", "deadbug"], "home": ["plank", "deadbug", "revcrunch"], "bw": ["plank", "deadbug", "revcrunch"]}};
+const TPL={FA:[['squat',0],['pushH',0],['pullV',0],['hinge',0],['pushV',0],['tri',0],['bi',0],['core',0],['calf',0]],
+FB:[['hinge',1],['pushI',0],['pullH',0],['uni',0],['lateral',0],['bi',1],['tri',1],['core',1],['calf',0]],
+FC:[['squat',1],['pushH',1],['pullH',1],['hinge',2],['pushV',1],['rear',0],['tri',0],['core',2],['calf',1]],
+UA:[['pushH',0],['pullH',0],['pushV',0],['pullV',0],['lateral',0],['bi',0],['tri',0],['rear',0],['core',0]],
+UB:[['pushI',0],['pullV',1],['pushV',1],['pullH',1],['rear',1],['tri',1],['bi',1],['lateral',0],['core',1]],
+LA:[['squat',0],['hinge',0],['uni',0],['curl',0],['calf',0],['core',0],['core',2]],
+LB:[['hinge',1],['squat',1],['uni',1],['curl',1],['calf',1],['core',1],['core',2]],
+PU:[['pushH',0],['pushI',0],['pushV',0],['lateral',0],['tri',0],['tri',1],['pushH',2],['core',0]],
+PL:[['pullV',0],['pullH',0],['pullH',2],['rear',0],['bi',0],['bi',1],['pullV',2],['core',1]]};
+const SPLIT={2:['FA','FB'],3:['FA','FB','FC'],4:['UA','LA','UB','LB'],5:['UA','LA','FC','UB','LB'],6:['PU','PL','LA','PU2','PL2','LB']};
+const WDAYS={2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,4,5],6:[0,1,2,3,4,5]};
+const NEX={30:4,45:5,60:6,90:8};
+const PLACES=['gym','home','bw'];
+const exName=k=>EXD[k][S.saved.lang];
+function buildWeek(){
+  const p=S.saved.p,rt=S.saved.rt,place=PLACES[rt.place],lv=p.level;
+  return SPLIT[p.days].map((code,di)=>{
+    const base=code.replace('2',''),shift=code.endsWith('2')?1:0,used=new Set(),items=[];
+    TPL[base].forEach(([pat,v],si)=>{
+      if(items.length>=NEX[rt.min])return;
+      const list=PAT[pat][place];const off=(rt.swap||{})[di+'_'+si]||0;
+      let key=null;for(let j=0;j<list.length;j++){const c=list[(v+shift+off+j)%list.length];if(!used.has(c)){key=c;break}}
+      if(!key)return;used.add(key);
+      const e=EXD[key],c=e.k==='c';
+      let reps=c?['8–12','6–10','6–10'][lv]:['12–15','10–15','10–15'][lv];
+      if(e.inc==='bw')reps=['8–15','10–20','12–20'][lv];
+      if(e.inc==='time')reps=['20–40 s','30–50 s','40–60 s'][lv];
+      if(e.inc==='core')reps=['8–12','10–12','12–15'][lv]+' '+t('side');
+      items.push({pat,si,key,sets:c?[3,3,4][lv]:[2,3,3][lv],reps,rest:c?'2–3 min':'1–2 min'});
+    });
+    return {code,di,wd:WDAYS[p.days][di],items};
+  });
+}
+const weekNo=()=>{const s=S.saved.rt&&S.saved.rt.start;if(!s)return 1;return Math.floor((Date.now()-new Date(s+'T12:00').getTime())/6048e5)+1};
+const isDeload=()=>S.saved.p.level>0&&weekNo()%5===0;
+const rng=r=>{const m=String(r).match(/(\d+)[–-](\d+)/);return m?[+m[1],+m[2]]:[8,12]};
+const wFmt=kg=>{const u=S.saved.units==='lb';const v=u?Math.round(kg*LB/2.5)*2.5:Math.round(kg*2)/2;return fmt(v,v%1?1:0)+' '+(u?'lb':'kg')};
+function suggest(it){
+  const e=EXD[it.key],log=(S.saved.log||{})[it.key]||[],last=log[log.length-1];
+  if(e.inc==='time')return t('sTime');
+  const [lo,hi]=rng(it.reps);
+  if(e.inc==='bw'||e.inc==='core'){
+    if(!last)return t('sBw');
+    if(e.inc==='bw'&&last.s.every(x=>x[1]>=hi)){const l=PAT[it.pat][PLACES[S.saved.rt.place]];const i=l.indexOf(it.key);if(i>=0&&i<l.length-1)return t('sBwUp')(exName(l[i+1]))}
+    return t('sBw');
+  }
+  if(!last||!last.s.some(x=>x[0]>0))return t('sFirst');
+  const w=Math.max(...last.s.map(x=>x[0]||0));
+  const inc=e.inc==='is'?(S.saved.units==='lb'?1.134:1):(S.saved.units==='lb'?2.268:2.5);
+  if(last.s.every(x=>x[1]>=hi))return t('sUp')(wFmt(w+inc));
+  const prev=log[log.length-2];
+  if(prev&&last.s.some(x=>x[1]<lo)&&prev.s.some(x=>x[1]<lo))return t('sDown')(wFmt(w*0.9));
+  return t('sSame')(wFmt(w));
+}
+function cardio(){
+  const p=S.saved.p,l=[];
+  if(p.goal===0){l.push(t('steps'));if(p.level===0)l.push(t('cWalk'));else{l.push(t('cMod'));l.push(t('cHiit'))}}
+  else l.push(t('cGain'));
+  return l;
+}
+const navT=on=>`<div class="tabsnav">${[['p','result','tabPlan'],['r','routine','tabRt'],['m','meals','tabMeal'],['g','progress','tabProg']].map(([k,g,l])=>`<button type="button" class="${on===k?'on':''}" data-go="${g}">${t(l)}</button>`).join('')}</div>`;
+
+const V={
+home(){
+  const has=!!S.saved.p;
+  return `<div class="hero">${SVG[S.saved.coach]}</div>
+  <p class="bub y">${esc(t('hi')(coachName()))}</p>
+  <p style="font-weight:700;font-size:14px">${t('who')}</p>
+  <div class="pick coachpick">${['factus','factia'].map(c=>`<button type="button" class="opt${S.saved.coach===c?' on':''}" data-coach="${c}"><span class="m">${SVG[c]}</span>${c.toUpperCase()}</button>`).join('')}</div>
+  <h1>${t('slogan')}</h1>
+  ${has?`<button class="btn" data-go="result">${t('seePlan')}</button><button class="btn sec" data-go="terms">${t('redo')}</button>`:`<button class="btn" data-go="terms">${t('start')}</button>`}
+  <button class="btn sec" data-go="backup">${t('backupIn')}</button>
+  <p class="hint" style="text-align:center">${t('free')}</p>`;
+},
+terms(){
+  return `${steps(1)}<h2>${t('termsT')}</h2>
+  <div class="card">${t('termsB').map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+  <label class="chk"><input type="checkbox" id="acc" ${S.d.acc?'checked':''}>${t('accept')}</label>
+  <button class="btn" id="termsGo" ${S.d.acc?'':'disabled'}>${t('cont')}</button>
+  <button class="btn sec" data-go="home">${t('back')}</button>`;
+},
+health(){
+  const d=S.d;
+  return `${steps(2)}<h2>${t('healthT')}</h2><p class="hint">${t('healthS')}</p>
+  <div class="card">
+   <label>${t('sex')}</label>${opts('sexI',[[t('male')],[t('female')]],d.sex==='m'?0:d.sex==='f'?1:-1)}
+   <label>${t('age')}<input type="number" inputmode="numeric" id="age" min="10" max="100" value="${d.age??''}" placeholder="30"></label>
+   ${d.sex==='f'?`<label>${t('preg')}</label>${opts('preg',[[t('yes')],[t('no')]],d.preg===1?0:d.preg===0?1:-1)}`:''}
+   <label>${t('eat')}</label>${opts('eatD',[[t('yes')],[t('no')]],d.eatD===1?0:d.eatD===0?1:-1)}
+   <label>${t('cond')}</label>
+   ${t('conds').map((c,i)=>`<label class="chk"><input type="checkbox" data-cond="${i}" ${(d.conds||[]).includes(i)?'checked':''}>${esc(c)}</label>`).join('')}
+   <label class="chk"><input type="checkbox" id="noCond" ${d.noCond?'checked':''}>${esc(t('none'))}</label>
+  </div>
+  ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+  <button class="btn" id="healthGo">${t('cont')}</button>
+  <button class="btn sec" data-go="terms">${t('back')}</button>`;
+},
+blocked(){
+  const why=S.d.why;
+  return `<h2>${t('blockT')}</h2>${say(esc(t(why)))}
+  <button class="btn sec" data-go="home">${t('back')}</button>`;
+},
+condw(){
+  return `<h2>${t('healthT')}</h2>${say(esc(t('condNote')),1)}
+  <button class="btn" data-go="data">${t('condGo')}</button>
+  <button class="btn sec" data-go="health">${t('back')}</button>`;
+},
+data(){
+  const d=S.d,lb=S.saved.units==='lb';
+    let hv;
+  if(lb){const ti=d.h?d.h/IN:0;hv=`<div class="row"><label>${t('height')} (${t('ft')})<input type="number" inputmode="numeric" id="hft" value="${d.h?Math.floor(ti/12):''}" placeholder="5"></label><label>&nbsp;(${t('inch')})<input type="number" inputmode="decimal" id="hin" value="${d.h?Math.round(ti%12):''}" placeholder="9"></label></div>`}
+  else hv=`<label>${t('height')} (cm)<input type="number" inputmode="decimal" id="hcm" value="${d.h?Math.round(d.h):''}" placeholder="170"></label>`;
+  return `${steps(3)}<h2>${t('dataT')}</h2>
+  <div class="card">
+   <label>${t('weight')} (${wL()})<input type="number" inputmode="decimal" id="w" value="${d.w?Math.round(wU(d.w)*10)/10:''}" placeholder="${lb?'160':'70'}"></label>
+   ${hv}
+  </div>
+  <label>${t('act')}</label>${opts('act',t('acts'),d.act)}
+  <label>${t('days')}<span class="hint">${t('daysH')}</span></label>
+  <div class="tg" style="align-self:flex-start">${[2,3,4,5,6].map(n=>`<button type="button" class="${d.days===n?'on':''}" data-set="days" data-v="${n}" style="min-width:48px;min-height:44px;font-size:16px">${n}</button>`).join('')}</div>
+  <label>${t('goal')}</label>${opts('goal',t('goals'),d.goal)}
+  ${d.goal===0?`<label>${t('rate')}</label>${opts('rate',t('rates'),d.rate)}`:''}
+  <label>${t('level')}</label>${opts('level',t('levels'),d.level)}
+  ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+  <button class="btn" id="dataGo">${t('cont')}</button>
+  <button class="btn sec" data-go="health">${t('back')}</button>`;
+},
+fat(){
+  const d=S.d,lb=S.saved.units==='lb',u=lb?'in':'cm',tab=d.bfTab||'tape';
+  const tape=`<p class="hint">${t('tapeH')}</p>
+   <label>${t('neck')} (${u})<span class="hint">${t('neckH')}</span><input type="number" inputmode="decimal" id="neck" value="${d.neck??''}"></label>
+   <label>${t('waist')} (${u})<span class="hint">${t('waistH')}</span><input type="number" inputmode="decimal" id="waist" value="${d.waist??''}"></label>
+   ${d.sex==='f'?`<label>${t('hip')} (${u})<span class="hint">${t('hipH')}</span><input type="number" inputmode="decimal" id="hip" value="${d.hip??''}"></label>`:''}`;
+  const pic=`<p class="hint">${t('picH')}</p><div class="sils">${SILV[d.sex].map((v,i)=>`<button type="button" class="opt${d.sil===i?' on':''}" data-set="sil" data-v="${i}">${sil(d.sex,i)}<b>${v}%${i===5?'+':''}</b></button>`).join('')}</div>`;
+  return `${steps(4)}<h2>${t('fatT')}</h2><p class="hint">${t('fatS')}</p>
+  <div class="tabs">${[['tape',t('tabTape')],['pic',t('tabPic')],['no',t('tabNo')]].map(([k,l])=>`<button type="button" class="${tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
+  <div class="card">${tab==='tape'?tape:tab==='pic'?pic:`<p>${t('noH')}</p>`}</div>
+  ${d.goal===0?`<label>${t('tgt')}<span class="hint">${t('tgtH')}</span><select id="tgt"><option value="">—</option>${(d.sex==='m'?[10,12,15,18,20,25]:[18,20,22,25,28,30]).map(v=>`<option value="${v}" ${d.tgt===v/100?'selected':''}>${v}%</option>`).join('')}</select></label>`:''}
+  ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+  <button class="btn" id="fatGo">${t('calc')}</button>
+  <button class="btn sec" data-go="data">${t('back')}</button>`;
+},
+result(){
+  const p=S.saved.p;if(!p)return V.home();
+  const r=calc(p),lose=p.goal===0,tot=r.P*4+r.C*4+r.F*9;
+  const bars=[[t('P'),r.P,'#FFD21F',4],[t('C'),r.C,'#F5F3EE',4],[t('F'),r.F,'#FF7A1A',9]];
+  const notes=['cap','floor','carb','cond','done'].filter(k=>r.fl[k]).map(k=>`<p class="note">${esc(t(k+'N'))}</p>`).join('');
+  const wkAbs=Math.abs(wU(r.wk));
+  const tiles=lose?
+   `<div class="tile"><p class="big">−${fmt(wkAbs,2)} ${wL().toUpperCase()}</p><p>${t('weekL')}</p></div>
+    <div class="tile"><p class="big">${r.fl.done?'✓':r.weeks>26?`~${fmt(Math.ceil(r.weeks/4.35))} ${t('months')}`:`~${fmt(Math.ceil(r.weeks))} ${t('weeks')}`}</p><p>${r.fl.done?'':`−${fmt(wU(r.lose),1)} ${wL()} ${t('toGoal')} (${t('approx')})`}</p></div>`
+   :`<div class="tile"><p class="big">+${fmt(wU(r.month),2)} ${wL().toUpperCase()}</p><p>${t('mGain')} (${t('approx')})</p></div>
+    <div class="tile"><p class="big">${r.share}</p><p>${esc(t('muscleOf')(r.share))}</p></div>`;
+  return `${navT('p')}<h2>${t('resT')}</h2>
+  <div class="kcal"><p style="font-weight:700;letter-spacing:1.5px;font-size:13px">${t('eat2')}</p>
+   <p class="big">${fmt(r.kcal)} <small>${t('kcal')}</small></p><p>${esc(t('maint')(fmt(r.maint)))}</p></div>
+  <div class="card">${bars.map(([n,g,c,k])=>`<div class="mac"><div><b>${n}</b><span>${fmt(g)} g · ${fmt(g/p.w,1)} g/kg</span></div><div class="bar"><i style="width:${Math.round(g*k/tot*100)}%;background:${c}"></i></div></div>`).join('')}
+   <div class="row" style="font-size:14px;color:var(--mute)"><span>${t('fib')}: ${fmt(r.fib)} ${t('gday')}</span><span>${t('water')}: ${fmt(r.water,1)} ${t('lday')}</span></div></div>
+  <div class="tiles">${tiles}</div>
+  ${notes}
+  ${say(esc(lose?t('fLose'):t('fGain')))}
+  <details><summary>${t('how')}</summary><table>
+   ${[[t('hBf'),fmt(r.bf*100,1)+'%'],[t('hLean'),fmt(wU(r.mlg),1)+' '+wL()],[t('hTmb'),fmt(r.tmb)+' kcal'],[t('hFac'),'× '+fmt(r.fac,1)],[t('hMaint'),fmt(r.maint)+' kcal'],[t('hAdj'),(r.adj>0?'+':'')+fmt(r.adj)+' kcal']].concat(p.kadj?[[t('hKadj'),(p.kadj>0?'+':'')+fmt(p.kadj)+' kcal']]:[]).map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}
+  </table></details>
+  <button class="btn" data-go="meals">${t('goMeals')}</button>
+  <button class="btn sec" data-go="backup">${t('bk')}</button>
+  <button class="btn sec" data-go="terms">${t('redo')}</button>`;
+},
+rsetup(){
+  if(!S.saved.p)return V.home();const rt=S.saved.rt||{};
+  return `${navT('r')}<h2>${t('rsT')}</h2>
+  <label>${t('where')}</label>${opts('place',t('places'),rt.place)}
+  <label>${t('mins')}</label>
+  <div class="tg" style="align-self:flex-start">${[30,45,60,90].map(n=>`<button type="button" class="${rt.min===n?'on':''}" data-set="min" data-v="${n}" style="min-width:56px;min-height:44px;font-size:16px">${n}</button>`).join('')}</div>
+  ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+  <button class="btn" id="rtGo">${t('build')}</button>`;
+},
+routine(){
+  if(!S.saved.p)return V.home();
+  if(!S.saved.rt||S.saved.rt.place==null||!S.saved.rt.min||!S.saved.rt.start){S.step='rsetup';return V.rsetup()}
+  const wk=buildWeek(),p=S.saved.p;
+  return `${navT('r')}<h2>${t('rtT')}</h2><p class="hint">${t('rtS')(p.days,S.saved.rt.min)} · ${esc(t('places')[S.saved.rt.place][0])}</p>
+  <p style="font-weight:700">${t('week')(weekNo())}</p>
+  ${isDeload()?`<p class="banner">${t('deload')}</p>`:''}
+  <div class="daylist">${wk.map(d=>`<button type="button" class="dayb" data-day="${d.di}"><span class="wd">${t('wd')[d.wd]}</span><div style="flex:1"><b>${esc(t('dn')[d.code])}</b><br><span>${t('exs')(d.items.length)} · ${S.saved.rt.min} min</span></div><span style="font-size:22px;color:var(--y)">›</span></button>`).join('')}</div>
+  <div class="card"><b>${t('cardioT')}</b><ul class="cues">${cardio().map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="hint">${t('cardioN')}</p></div>
+  ${say(esc(t('warm')))}
+  <button class="btn sec" data-go="rsetup">${t('change')}</button>`;
+},
+rday(){
+  const wk=buildWeek(),d=wk[S.day]||wk[0],u=S.saved.units==='lb'?'lb':'kg',dl=isDeload();
+  return `${navT('r')}<button type="button" class="link" data-go="routine">‹ ${t('backW')}</button>
+  <h2>${t('wd')[d.wd].toUpperCase()}: ${esc(t('dn')[d.code]).toUpperCase()}</h2>
+  ${dl?`<p class="banner">${t('deload')}</p>`:''}
+  ${d.items.map((it,ii)=>{const e=EXD[it.key],nw=['bw','time','core'].includes(e.inc),n=dl?Math.max(1,Math.ceil(it.sets/2)):it.sets,open=S.open===it.key;
+   return `<div class="card">
+    <div class="anim"><img src="img/${it.key}_0.jpg" alt="${esc(exName(it.key))}" loading="lazy"><img class="b" src="img/${it.key}_1.jpg" alt="" loading="lazy"></div>
+    <div class="exh"><b>${esc(exName(it.key))}</b><span class="hint">${ii+1}/${d.items.length}</span></div>
+    <div class="meta"><span>${n} ${t('sets')}</span><span>${esc(it.reps)}</span><span>${t('rest')} ${it.rest}</span></div>
+    <p class="hint">${t('rir')[S.saved.p.level]}</p>
+    <p class="sug">${esc(suggest(it))}</p>
+    <div class="row" style="gap:4px"><button type="button" class="link" data-tech="${it.key}">${t('tech')}</button><button type="button" class="link" data-swap="${d.di}_${it.si}" style="text-align:right">${t('swap')} ↻</button></div>
+    ${open?`<ul class="cues">${e[S.saved.lang==='es'?'ces':'cen'].map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}
+    <div class="sets${nw?' nw':''}"><span class="h">${t('set')}</span>${nw?'':`<span class="h">${t('kgH')(u)}</span>`}<span class="h">${e.inc==='time'?t('secH'):t('repsH')}</span>
+    ${Array.from({length:n},(_,s)=>`<span>${s+1}</span>${nw?'':`<input type="number" inputmode="decimal" data-w="${it.key}_${s}" aria-label="${t('kgH')(u)} ${s+1}">`}<input type="number" inputmode="numeric" data-r="${it.key}_${s}" aria-label="${t('repsH')} ${s+1}">`).join('')}</div>
+   </div>`}).join('')}
+  <button class="btn" id="saveW">${t('saveW')}</button>`;
+},
+backup(){
+  const txt=JSON.stringify({app:'factus',v:1,data:S.saved});
+  return `<h2>${t('bk').toUpperCase()}</h2><p class="hint">${t('bkH')} ${t('phNote')}</p>
+  ${S.saved.p?`<div class="card"><textarea readonly id="bkOut">${esc(txt)}</textarea>
+   <div class="row"><button class="btn" id="bkCopy">${t('copy')}</button>${window.top===window?`<button class="btn sec" id="bkDl">${t('dl')}</button>`:''}</div></div>`:''}
+  <div class="card"><label>${t('paste')}<textarea id="bkIn"></textarea></label>
+   <button class="btn" id="bkImp">${t('imp')}</button></div>
+  <button class="btn sec" data-go="${S.saved.p?'result':'home'}">${t('back')}</button>`;
+}};
+
+// [es, en, kcal, P, C, G per 100 g, portion es, portion en, portion g, type] type: ''=alimento, 'd'=plato típico aproximado
+const FOOD=[
+['Pechuga de pollo a la plancha','Grilled chicken breast',165,31,0,3.6,'1 filete','1 fillet',150,''],
+['Muslo de pollo sin piel','Skinless chicken thigh',209,26,0,10.9,'1 muslo','1 thigh',100,''],
+['Pollo asado con piel','Roast chicken with skin',239,27,0,14,'1 presa','1 piece',150,''],
+['Pollo frito (broaster)','Fried chicken',260,20,10,15.5,'1 presa','1 piece',150,'d'],
+['Huevo entero cocido','Boiled egg',143,12.6,0.7,9.5,'1 huevo','1 egg',50,''],
+['Huevo frito','Fried egg',196,13.6,0.8,15,'1 huevo','1 egg',46,''],
+['Huevos revueltos','Scrambled eggs',149,10,1.6,11,'2 huevos','2 eggs',110,''],
+['Huevos pericos','Eggs with tomato and onion (pericos)',170,10,3,13,'2 huevos','2 eggs',130,'d'],
+['Clara de huevo','Egg white',52,10.9,0.7,0.2,'1 clara','1 white',33,''],
+['Carne de res magra asada','Lean grilled beef',200,29,0,9,'1 porción','1 serving',120,''],
+['Carne asada a la parrilla (con grasa)','Grilled beef steak (fatty cut)',250,26,0,16,'1 porción','1 serving',150,''],
+['Carne molida de res cocida','Cooked ground beef',250,26,0,15,'1 porción','1 serving',100,''],
+['Milanesa de res','Breaded beef cutlet (milanesa)',250,18,13,14,'1 unidad','1 piece',150,'d'],
+['Lomo de cerdo asado','Roast pork loin',206,29,0,9.5,'1 porción','1 serving',120,''],
+['Chicharrón','Fried pork belly (chicharrón)',500,25,0,45,'1 trozo','1 piece',60,''],
+['Chorizo','Chorizo sausage',380,18,2,33,'1 chorizo','1 sausage',60,''],
+['Morcilla (con arroz)','Blood sausage with rice (morcilla)',260,10,18,16,'1 unidad','1 piece',80,''],
+['Salchicha','Hot dog sausage',290,11,3,26,'1 salchicha','1 sausage',45,''],
+['Jamón','Sliced ham',145,18,2,6,'1 tajada','1 slice',20,''],
+['Tocineta','Bacon',541,37,1.4,42,'1 tira','1 strip',8,''],
+['Atún en agua','Tuna in water',116,26,0,0.8,'1 lata escurrida','1 drained can',120,''],
+['Atún en aceite','Tuna in oil',198,29,0,8.2,'1 lata escurrida','1 drained can',120,''],
+['Salmón','Salmon',206,22,0,12,'1 filete','1 fillet',150,''],
+['Tilapia o pescado blanco','Tilapia or white fish',128,26,0,2.7,'1 filete','1 fillet',150,''],
+['Mojarra frita','Fried whole fish (mojarra)',230,22,4,14,'1 mojarra (parte comestible)','1 fish (edible part)',200,'d'],
+['Camarones','Shrimp',99,24,0.2,0.3,'1 porción','1 serving',100,''],
+['Lentejas cocidas','Cooked lentils',116,9,20,0.4,'1 taza','1 cup',198,''],
+['Fríjoles rojos cocidos','Cooked red beans',127,8.7,22.8,0.5,'1 taza','1 cup',177,''],
+['Fríjoles guisados (estilo antioqueño)','Stewed beans (Colombian style)',140,7,18,4.5,'1 taza','1 cup',240,'d'],
+['Fríjoles negros cocidos','Cooked black beans',132,8.9,23.7,0.5,'1 taza','1 cup',172,''],
+['Garbanzos cocidos','Cooked chickpeas',164,8.9,27.4,2.6,'1 taza','1 cup',164,''],
+['Tofu firme','Firm tofu',144,17.3,2.8,8.7,'1 porción','1 serving',100,''],
+['Proteína en polvo (whey)','Whey protein powder',400,80,8,6,'1 scoop','1 scoop',30,''],
+['Queso campesino','Fresh farmer cheese (queso campesino)',250,18,3,19,'1 tajada','1 slice',30,''],
+['Queso costeño','Salty fresh cheese (queso costeño)',290,20,2,23,'1 tajada','1 slice',30,''],
+['Queso mozzarella','Mozzarella cheese',280,28,3,17,'1 tajada','1 slice',20,''],
+['Queso doble crema','Doble crema cheese',320,23,2,25,'1 tajada','1 slice',30,''],
+['Queso cottage','Cottage cheese',98,11,3.4,4.3,'1/2 taza','1/2 cup',113,''],
+['Queso crema','Cream cheese',342,6,4,34,'1 cucharada','1 tablespoon',15,''],
+['Yogur natural entero','Plain whole yogurt',61,3.5,4.7,3.3,'1 vaso','1 cup',200,''],
+['Yogur griego natural sin grasa','Plain nonfat Greek yogurt',59,10.2,3.6,0.4,'1 vaso','1 cup',170,''],
+['Yogur de sabores','Flavored yogurt',95,3.5,15,2,'1 vaso','1 cup',200,''],
+['Kumis','Kumis (fermented milk)',90,3.2,13,3,'1 vaso','1 glass',200,''],
+['Leche entera','Whole milk',61,3.2,4.8,3.3,'1 vaso','1 glass',240,''],
+['Leche descremada','Skim milk',34,3.4,5,0.1,'1 vaso','1 glass',240,''],
+['Bebida de almendras sin azúcar','Unsweetened almond milk',15,0.6,0.3,1.2,'1 vaso','1 glass',240,''],
+['Arroz blanco cocido','Cooked white rice',130,2.7,28,0.3,'1 taza','1 cup',158,''],
+['Arroz blanco casero (con aceite)','Home-style white rice (with oil)',150,2.7,28,3,'1 taza','1 cup',158,''],
+['Arroz integral cocido','Cooked brown rice',123,2.7,25.6,1,'1 taza','1 cup',195,''],
+['Pasta cocida','Cooked pasta',158,5.8,31,0.9,'1 taza','1 cup',140,''],
+['Quinua cocida','Cooked quinoa',120,4.4,21.3,1.9,'1 taza','1 cup',185,''],
+['Avena en hojuelas (cruda)','Rolled oats (dry)',379,13,68,6.5,'1/2 taza','1/2 cup',40,''],
+['Pan blanco tajado','White sandwich bread',265,9,49,3.2,'1 tajada','1 slice',28,''],
+['Pan integral','Whole wheat bread',252,12.4,43,3.5,'1 tajada','1 slice',32,''],
+['Pan francés o baguette','French bread or baguette',270,9,53,2.5,'1 pan pequeño','1 small roll',60,''],
+['Pan aliñado o pan de leche','Sweet bread roll',320,8,52,9,'1 pan','1 roll',60,''],
+['Croissant','Croissant',406,8.2,45.8,21,'1 unidad','1 piece',60,''],
+['Arepa de maíz sencilla','Plain corn arepa',200,4.5,40,2.5,'1 arepa mediana','1 medium arepa',90,''],
+['Arepa con queso','Arepa with cheese',260,8,35,10,'1 arepa','1 arepa',120,'d'],
+['Arepa de huevo','Fried arepa with egg (arepa de huevo)',280,8,30,14,'1 arepa','1 arepa',150,'d'],
+['Arepa de chócolo','Sweet corn arepa (chócolo)',230,5,35,8,'1 arepa','1 arepa',120,'d'],
+['Arepa rellena (reina pepiada)','Stuffed arepa (reina pepiada)',230,9,24,11,'1 arepa','1 arepa',200,'d'],
+['Tortilla de maíz','Corn tortilla',218,5.7,44.6,2.9,'1 tortilla','1 tortilla',26,''],
+['Tortilla de trigo','Flour tortilla',304,8,50,8,'1 tortilla','1 tortilla',45,''],
+['Mazorca cocida','Corn on the cob',96,3.4,21,1.5,'1 mazorca','1 ear',150,''],
+['Papa cocida','Boiled potato',87,1.9,20,0.1,'1 papa mediana','1 medium potato',150,''],
+['Papa criolla','Small yellow potato (papa criolla)',90,2.2,20,0.1,'1 papa','1 potato',30,''],
+['Papas a la francesa','French fries',312,3.4,41,15,'1 porción mediana','1 medium serving',117,''],
+['Papas de paquete','Potato chips',536,7,53,34,'1 paquete pequeño','1 small bag',32,''],
+['Yuca cocida','Boiled cassava (yuca)',150,1.3,36,0.3,'1 trozo','1 piece',100,''],
+['Yuca frita','Fried cassava',260,1.5,40,11,'1 porción','1 serving',100,''],
+['Plátano maduro frito (tajadas)','Fried ripe plantain',236,1.5,40,8,'1 porción','1 serving',80,''],
+['Plátano maduro asado o cocido','Baked or boiled ripe plantain',116,0.8,31,0.2,'1/2 plátano','1/2 plantain',100,''],
+['Patacón','Fried green plantain (patacón, tostón)',309,1.5,50,11.8,'1 patacón','1 piece',50,''],
+['Mangú','Mashed plantain (mangú)',156,1.2,30,3.5,'1 taza','1 cup',200,'d'],
+['Pandebono','Pandebono (cheese bread)',330,9,40,15,'1 unidad','1 piece',50,''],
+['Almojábana','Almojábana (cheese bread)',320,10,38,14,'1 unidad','1 piece',60,''],
+['Pan de queso (pão de queijo)','Cheese bread (pão de queijo)',340,7,38,18,'1 unidad','1 piece',30,''],
+['Buñuelo','Buñuelo (fried cheese fritter)',350,8,38,18,'1 unidad','1 piece',50,''],
+['Empanada frita colombiana','Colombian fried empanada',280,7,28,15,'1 empanada','1 empanada',80,'d'],
+['Empanada horneada (argentina)','Baked empanada (Argentinian)',260,10,28,12,'1 empanada','1 empanada',110,'d'],
+['Cereal de caja (hojuelas de maíz)','Corn flakes cereal',357,7.5,84,0.4,'1 taza','1 cup',30,''],
+['Granola','Granola',471,10,64,20,'1/2 taza','1/2 cup',60,''],
+['Galletas de soda','Saltine crackers',421,9.5,74,9,'1 paquete','1 pack',25,''],
+['Galletas dulces','Sweet cookies',480,6,68,20,'1 paquete','1 pack',40,''],
+['Barra de cereal','Cereal bar',400,6,70,10,'1 barra','1 bar',25,''],
+['Barra de proteína','Protein bar',360,30,40,12,'1 barra','1 bar',60,''],
+['Chocolatina','Chocolate bar',535,7.7,59,30,'1 barra','1 bar',40,''],
+['Ponqué o torta','Cake',390,5,50,19,'1 tajada','1 slice',70,''],
+['Helado','Ice cream',207,3.5,24,11,'1 bola','1 scoop',70,''],
+['Bocadillo de guayaba','Guava paste (bocadillo)',300,0.5,74,0.1,'1 bocadillo','1 piece',30,''],
+['Arequipe o dulce de leche','Dulce de leche',315,6.8,55,7.4,'1 cucharada','1 tablespoon',20,''],
+['Azúcar','Sugar',387,0,100,0,'1 cucharadita','1 teaspoon',4,''],
+['Miel','Honey',304,0.3,82,0,'1 cucharada','1 tablespoon',21,''],
+['Crispetas con mantequilla','Buttered popcorn',500,8,57,28,'1 porción de cine','1 movie serving',90,''],
+['Snacks de maíz (tipo chitos)','Corn puffs snack',540,6,57,32,'1 paquete','1 bag',30,''],
+['Aguacate','Avocado',160,2,8.5,14.7,'1/2 aguacate Hass','1/2 Hass avocado',70,''],
+['Aceite (oliva o vegetal)','Oil (olive or vegetable)',884,0,0,100,'1 cucharada','1 tablespoon',14,''],
+['Mantequilla','Butter',717,0.9,0.1,81,'1 cucharadita','1 teaspoon',5,''],
+['Mayonesa','Mayonnaise',680,1,0.6,75,'1 cucharada','1 tablespoon',14,''],
+['Mantequilla de maní','Peanut butter',588,25,20,50,'1 cucharada','1 tablespoon',16,''],
+['Maní','Peanuts',567,25.8,16,49,'1 puñado','1 handful',30,''],
+['Almendras','Almonds',579,21,22,50,'1 puñado','1 handful',28,''],
+['Nueces','Walnuts',654,15,14,65,'1 puñado','1 handful',28,''],
+['Chía','Chia seeds',486,17,42,31,'1 cucharada','1 tablespoon',12,''],
+['Guacamole','Guacamole',150,2,8.5,13,'2 cucharadas','2 tablespoons',30,''],
+['Hogao','Tomato and onion sauce (hogao)',90,1,6,7,'2 cucharadas','2 tablespoons',30,''],
+['Banano','Banana',89,1.1,22.8,0.3,'1 banano mediano','1 medium banana',118,''],
+['Manzana','Apple',52,0.3,13.8,0.2,'1 manzana','1 apple',180,''],
+['Naranja','Orange',47,0.9,11.8,0.1,'1 naranja','1 orange',130,''],
+['Mandarina','Tangerine',53,0.8,13.3,0.3,'1 mandarina','1 tangerine',90,''],
+['Papaya','Papaya',43,0.5,10.8,0.3,'1 taza','1 cup',145,''],
+['Mango','Mango',60,0.8,15,0.4,'1 taza','1 cup',165,''],
+['Piña','Pineapple',50,0.5,13.1,0.1,'1 taza','1 cup',165,''],
+['Fresas','Strawberries',32,0.7,7.7,0.3,'1 taza','1 cup',150,''],
+['Uvas','Grapes',69,0.7,18,0.2,'1 taza','1 cup',150,''],
+['Sandía','Watermelon',30,0.6,7.6,0.2,'1 taza','1 cup',150,''],
+['Melón','Cantaloupe',34,0.8,8.2,0.2,'1 taza','1 cup',160,''],
+['Pera','Pear',57,0.4,15,0.1,'1 pera','1 pear',180,''],
+['Guayaba','Guava',68,2.6,14.3,1,'1 guayaba','1 guava',55,''],
+['Maracuyá','Passion fruit',97,2.2,23,0.7,'1 maracuyá (pulpa)','1 fruit (pulp)',18,''],
+['Granadilla','Sweet granadilla',97,2.2,23,0.7,'1 granadilla (pulpa)','1 fruit (pulp)',50,''],
+['Lulo','Lulo (naranjilla)',25,0.4,6,0.2,'1 lulo','1 fruit',60,''],
+['Mora','Blackberries (mora)',43,1.4,9.6,0.5,'1 taza','1 cup',144,''],
+['Uchuva','Goldenberries (uchuva)',53,1.9,11.2,0.7,'1 taza','1 cup',140,''],
+['Kiwi','Kiwi',61,1.1,14.7,0.5,'1 kiwi','1 kiwi',75,''],
+['Ensalada de frutas (sin crema)','Fruit salad (no cream)',55,0.7,13.5,0.2,'1 taza','1 cup',180,''],
+['Ensalada verde (lechuga, tomate, pepino)','Green salad (lettuce, tomato, cucumber)',18,1,3.5,0.2,'1 plato','1 plate',150,''],
+['Tomate','Tomato',18,0.9,3.9,0.2,'1 tomate','1 tomato',120,''],
+['Brócoli cocido','Cooked broccoli',35,2.4,7.2,0.4,'1 taza','1 cup',156,''],
+['Zanahoria','Carrot',41,0.9,9.6,0.2,'1 zanahoria','1 carrot',60,''],
+['Espinaca','Spinach',23,2.9,3.6,0.4,'1 taza','1 cup',30,''],
+['Pepino','Cucumber',15,0.7,3.6,0.1,'1 pepino','1 cucumber',200,''],
+['Cebolla','Onion',40,1.1,9.3,0.1,'1/2 cebolla','1/2 onion',55,''],
+['Ahuyama o calabaza cocida','Cooked squash or pumpkin',20,0.7,4.9,0.1,'1 taza','1 cup',245,''],
+['Habichuelas cocidas','Cooked green beans',35,1.9,7.9,0.3,'1 taza','1 cup',125,''],
+['Champiñones','Mushrooms',22,3.1,3.3,0.3,'1 taza','1 cup',70,''],
+['Verduras salteadas','Sautéed vegetables',70,2,8,3.5,'1 taza','1 cup',150,''],
+['Pico de gallo','Pico de gallo',20,0.8,4.4,0.1,'1/4 de taza','1/4 cup',50,''],
+['Bandeja paisa','Bandeja paisa',214,9.3,18.6,11.4,'1 plato completo','1 full plate',700,'d'],
+['Ajiaco santafereño','Ajiaco (chicken and potato soup)',109,6.9,12.9,3.3,'1 plato','1 bowl',450,'d'],
+['Sancocho de gallina','Sancocho (hen stew)',89,6,10,2.8,'1 plato','1 bowl',500,'d'],
+['Mondongo','Mondongo (tripe soup)',88,6,8,3.5,'1 plato','1 bowl',450,'d'],
+['Changua','Changua (milk and egg soup)',65,4,4,3.7,'1 taza','1 bowl',300,'d'],
+['Sopa de verduras','Vegetable soup',35,1.5,6,0.8,'1 plato','1 bowl',350,''],
+['Crema de verduras','Cream of vegetable soup',70,1.5,7,4,'1 plato','1 bowl',300,''],
+['Arroz con pollo','Chicken and rice (arroz con pollo)',156,8,20,4.9,'1 plato','1 plate',350,'d'],
+['Calentado','Calentado (rice and beans leftovers)',183,7,22,7.5,'1 plato','1 plate',300,'d'],
+['Tamal colombiano','Colombian tamale',163,7.5,16.3,7.5,'1 tamal','1 tamale',400,'d'],
+['Tamal mexicano','Mexican tamale',224,7,22,12,'1 tamal','1 tamale',130,'d'],
+['Lechona','Lechona (stuffed roast pork)',251,14,15,15,'1 porción','1 serving',300,'d'],
+['Perro caliente','Hot dog',250,9,24,13,'1 perro','1 hot dog',180,'d'],
+['Hamburguesa sencilla','Plain hamburger',250,13,22,12,'1 hamburguesa','1 burger',220,'d'],
+['Hamburguesa con queso y tocineta','Bacon cheeseburger',285,15,20,16,'1 hamburguesa','1 burger',280,'d'],
+['Salchipapa','Salchipapa (fries and sausage)',263,7,25,15,'1 porción','1 serving',350,'d'],
+['Pizza de queso','Cheese pizza',266,11.4,33,9.7,'1 porción','1 slice',107,''],
+['Pizza de pepperoni','Pepperoni pizza',298,12.5,33,13,'1 porción','1 slice',110,''],
+['Pasta boloñesa','Spaghetti bolognese',147,7.5,18,5,'1 plato','1 plate',350,'d'],
+['Lasaña','Lasagna',160,9,14,7.5,'1 porción','1 serving',250,'d'],
+['Sushi (rollo de 8 piezas)','Sushi roll (8 pieces)',150,5,25,3.5,'1 rollo','1 roll',220,'d'],
+['Burrito','Burrito',200,9,24,7.5,'1 burrito','1 burrito',250,'d'],
+['Tacos al pastor','Tacos al pastor',215,11,19,10.5,'1 taco','1 taco',75,'d'],
+['Quesadilla','Quesadilla',290,13,27,14.5,'1 quesadilla','1 quesadilla',120,'d'],
+['Chilaquiles','Chilaquiles',182,6,18,9.5,'1 plato','1 plate',300,'d'],
+['Ceviche de pescado','Fish ceviche',90,14,5,1.5,'1 plato','1 plate',250,'d'],
+['Lomo saltado','Lomo saltado',160,10,12,8,'1 plato (sin arroz)','1 plate (no rice)',350,'d'],
+['Ají de gallina','Ají de gallina',170,10,10,10,'1 plato (sin arroz)','1 plate (no rice)',300,'d'],
+['Arroz chaufa','Chaufa fried rice',172,6.5,24,5.5,'1 plato','1 plate',350,'d'],
+['Gallo pinto','Gallo pinto (rice and beans)',161,5.5,25,4.3,'1 taza','1 cup',200,'d'],
+['Pupusa','Pupusa',242,8,30,10,'1 pupusa','1 pupusa',120,'d'],
+['Feijoada','Feijoada (black bean stew)',152,10,10,8,'1 plato (sin arroz)','1 plate (no rice)',350,'d'],
+['Pabellón criollo','Pabellón criollo',154,8,18,5.5,'1 plato','1 plate',500,'d'],
+['Café negro (tinto) sin azúcar','Black coffee, no sugar',2,0.1,0.3,0,'1 taza','1 cup',240,''],
+['Café con leche sin azúcar','Coffee with milk, no sugar',40,2,3.5,2,'1 taza','1 cup',240,''],
+['Chocolate en leche','Hot chocolate with milk',85,3.2,11,3.2,'1 taza','1 cup',240,''],
+['Aguapanela','Aguapanela (raw cane sugar drink)',50,0,13,0,'1 vaso','1 glass',250,''],
+['Avena en leche (bebida)','Oat milk drink (avena colombiana)',95,3,14,3,'1 vaso','1 glass',250,''],
+['Jugo de naranja natural','Fresh orange juice',45,0.7,10.4,0.2,'1 vaso','1 glass',250,''],
+['Jugo de fruta en agua con azúcar','Fruit juice with water and sugar',50,0.2,12.5,0,'1 vaso','1 glass',250,''],
+['Jugo de fruta en leche con azúcar','Fruit juice with milk and sugar',75,2.5,12,2,'1 vaso','1 glass',250,''],
+['Gaseosa','Soda',42,0,10.6,0,'1 lata','1 can',355,''],
+['Gaseosa sin azúcar','Diet soda',0,0,0,0,'1 lata','1 can',355,''],
+['Bebida hidratante','Sports drink',24,0,6,0,'1 botella','1 bottle',500,''],
+['Cerveza','Beer',43,0.5,3.6,0,'1 lata','1 can',355,''],
+['Vino','Wine',85,0.1,2.6,0,'1 copa','1 glass',150,''],
+['Aguardiente','Aguardiente (anise liquor)',230,0,8,0,'1 trago','1 shot',30,''],
+['Ron, whisky o vodka','Rum, whisky or vodka',231,0,0,0,'1 trago','1 shot',45,'']
+];
+
+Object.assign(T.es,{
+tabMeal:'Comidas',goMeals:'REGISTRAR MIS COMIDAS',ab:['P','C','G'],
+mT:'TUS COMIDAS',today:'Hoy',yest:'Ayer',
+meals:['Desayuno','Almuerzo','Cena','Snacks'],add:'+ Agregar',
+of:'de',left:n=>`Te quedan ${n} kcal`,over:n=>`${n} kcal por encima de tu meta`,
+mEmpty:'Registra lo que comas hoy. Sé honesto: nadie te juzga y así aprendes de verdad cuánto comes.',
+mLeft:k=>`Vas bien. Te quedan ${k} kcal para hoy.`,
+mOk:'¡Estás justo en tu meta de hoy! Así se hace.',
+mProt:(g,f)=>`Te faltan ${g} g de proteína. Una idea: ${f}.`,
+mOver1:'Pasaste un poquito tu meta. No pasa nada: lo que cuenta es el promedio de la semana.',
+mOver2:'Hoy comiste más de lo planeado. Un día no daña tu progreso. Mañana vuelve a tu plan normal, sin dejar de comer para compensar.',
+mNote:'Los valores de la base son aproximados y lo que estima la IA es un rango. Úsalos como guía, no como verdad exacta.',
+addT:'AGREGAR COMIDA',which:'¿Qué comida es?',photoB:'📷 Tomar o subir foto (opcional)',photoX:'Quitar foto',photoBad:'No pude leer esa foto. Prueba con otra.',
+modes:['Buscar','Con tu IA','A mano'],
+searchPh:'Busca: arepa, pollo, bandeja paisa…',recent:'Los que más usas',noRes:'No lo encontré. Prueba otra palabra, usa tu IA o escríbelo a mano.',
+dish:'Plato típico: el valor es aproximado y cambia según la receta.',
+qty:'Cantidad',portions:'Porciones',grams:'Gramos',onePort:(p,g)=>`1 porción = ${p} (${g} g)`,otherF:'← Buscar otro',
+addB:'AGREGAR',added:'¡Agregado!',
+aiS1:'1. Copia esta instrucción.',aiS2:'2. Abre la IA que ya uses gratis (ChatGPT, Gemini o Claude), pega la instrucción y adjunta la foto de tu comida.',aiS3:'3. Copia la respuesta completa y pégala aquí.',
+aiDesc:'¿Qué tiene tu plato? (opcional, ayuda mucho)',aiDescPh:'Ej: arroz, pechuga, aguacate, jugo de mora sin azúcar',
+copyP:'Copiar instrucción',pasteA:'Pega aquí la respuesta de tu IA',readA:'Leer respuesta',
+aiBad:'No encontré la línea que empieza por FACTUS. Revisa que copiaste la respuesta completa, o escríbelo a mano.',
+aiRange:(a,b)=>`Entre ${a} y ${b} kcal. Guardamos el punto medio.`,
+nameL:'¿Qué comiste?',kcalL:'Calorías (kcal)',gL:'gramos',del:'Borrar',fillM:'Escribe al menos el nombre y las calorías.',
+prompt:d=>`Actúa como nutricionista. Te adjunto una foto de mi comida. Estima sus calorías y macronutrientes.${d?` Según yo, tiene: ${d}.`:''}
+Calcula el tamaño de cada porción comparándola con el plato, los cubiertos o una mano. Si algo no se ve (aceite, salsas, azúcar), asume una cantidad típica y dilo.
+Responde con una lista corta de lo que ves y su peso aproximado. Al final escribe una sola línea con este formato exacto, solo números en las cifras:
+FACTUS | nombre corto del plato | kcal mínimas | kcal máximas | proteína g | carbohidratos g | grasa g
+Ejemplo: FACTUS | Arroz con pollo y ensalada | 550 | 700 | 35 | 80 | 18`,
+phNote:'Las fotos de tus comidas se guardan solo en este dispositivo y no van en el respaldo.'
+});
+Object.assign(T.en,{
+tabMeal:'Meals',goMeals:'LOG MY MEALS',ab:['P','C','F'],
+mT:'YOUR MEALS',today:'Today',yest:'Yesterday',
+meals:['Breakfast','Lunch','Dinner','Snacks'],add:'+ Add',
+of:'of',left:n=>`${n} kcal left`,over:n=>`${n} kcal over your goal`,
+mEmpty:'Log what you eat today. Be honest: nobody judges you, and that is how you really learn how much you eat.',
+mLeft:k=>`You are doing well. You have ${k} kcal left today.`,
+mOk:'You are right on your goal today! Well done.',
+mProt:(g,f)=>`You are ${g} g short on protein. One idea: ${f}.`,
+mOver1:'You went a little over your goal. That is fine: what counts is your weekly average.',
+mOver2:'You ate more than planned today. One day does not ruin your progress. Tomorrow go back to your normal plan, without skipping meals to make up for it.',
+mNote:'Database values are approximate and the AI gives a range. Use them as a guide, not as exact truth.',
+addT:'ADD A MEAL',which:'Which meal is it?',photoB:'📷 Take or upload a photo (optional)',photoX:'Remove photo',photoBad:'I could not read that photo. Try another one.',
+modes:['Search','With your AI','By hand'],
+searchPh:'Search: arepa, chicken, pizza…',recent:'Your usual foods',noRes:'Not found. Try another word, use your AI or type it by hand.',
+dish:'Typical dish: the value is approximate and depends on the recipe.',
+qty:'Amount',portions:'Servings',grams:'Grams',onePort:(p,g)=>`1 serving = ${p} (${g} g)`,otherF:'← Search another',
+addB:'ADD',added:'Added!',
+aiS1:'1. Copy this instruction.',aiS2:'2. Open the free AI you already use (ChatGPT, Gemini or Claude), paste the instruction and attach the photo of your meal.',aiS3:'3. Copy the whole answer and paste it here.',
+aiDesc:'What is on your plate? (optional, helps a lot)',aiDescPh:'E.g. rice, chicken breast, avocado, unsweetened juice',
+copyP:'Copy instruction',pasteA:'Paste your AI’s answer here',readA:'Read answer',
+aiBad:'I could not find the line that starts with FACTUS. Check that you copied the whole answer, or type it by hand.',
+aiRange:(a,b)=>`Between ${a} and ${b} kcal. We save the midpoint.`,
+nameL:'What did you eat?',kcalL:'Calories (kcal)',gL:'grams',del:'Delete',fillM:'Type at least the name and the calories.',
+prompt:d=>`Act as a nutritionist. I am attaching a photo of my meal. Estimate its calories and macronutrients.${d?` I think it has: ${d}.`:''}
+Estimate each portion size by comparing it with the plate, the cutlery or a hand. If something is not visible (oil, sauces, sugar), assume a typical amount and say so.
+Reply with a short list of what you see and its approximate weight. At the end write one single line in this exact format, numbers only in the figures:
+FACTUS | short dish name | min kcal | max kcal | protein g | carbs g | fat g
+Example: FACTUS | Chicken with rice and salad | 550 | 700 | 35 | 80 | 18`,
+phNote:'Your meal photos are stored only on this device and are not included in the backup.'
+});
+
+const dstr=d=>d.toLocaleDateString('en-CA');
+const today=()=>dstr(new Date());
+const shiftD=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return dstr(d)};
+const es_=()=>S.saved.lang==='es';
+const fname=f=>f[es_()?0:1],fport=f=>f[es_()?6:7];
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const FN=FOOD.map(f=>norm(f[0]+' '+f[1]));
+function fsearch(q){
+  const w=norm(q).trim().split(/\s+/).filter(Boolean);if(!w.length)return[];
+  const r=[];FN.forEach((n,i)=>{if(w.every(x=>n.includes(x)))r.push([norm(fname(FOOD[i])).startsWith(w[0])?0:1,i])});
+  return r.sort((a,b)=>a[0]-b[0]).slice(0,25).map(x=>x[1]);
+}
+const fmac=(i,g)=>{const f=FOOD[i],k=g/100;return{k:Math.round(f[2]*k),P:Math.round(f[3]*k*10)/10,C:Math.round(f[4]*k*10)/10,F:Math.round(f[5]*k*10)/10}};
+const enm=e=>e.fi!=null&&FOOD[e.fi]?fname(FOOD[e.fi]):e.n;
+const PROT=['Pechuga de pollo a la plancha','Atún en agua','Yogur griego natural sin grasa','Lentejas cocidas','Queso cottage','Huevo entero cocido'].map(n=>FOOD.findIndex(f=>f[0]===n));
+function protIdea(){const i=PROT[new Date().getDate()%PROT.length],f=FOOD[i];const n=i===PROT[5]?2:1;return `${n>1?'2 × ':''}${fname(f).toLowerCase()} (${fport(f)}, ~${fmt(f[3]*f[8]/100*n)} g)`}
+
+const PH={db:null,
+  open(){return new Promise(res=>{if(this.db)return res(this.db);try{const r=indexedDB.open('factus_ph',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>{this.db=r.result;res(this.db)};r.onerror=()=>res(null)}catch(e){res(null)}})},
+  async run(mode,fn){const db=await this.open();if(!db)return null;return new Promise(res=>{try{const tx=db.transaction('p',mode),st=tx.objectStore('p'),q=fn(st);tx.oncomplete=()=>res(q&&q.result!==undefined?q.result:true);tx.onerror=tx.onabort=()=>res(null)}catch(e){res(null)}})},
+  put(k,v){return this.run('readwrite',s=>{s.put(v,k)})},
+  get(k){return this.run('readonly',s=>s.get(k))},
+  del(k){return this.run('readwrite',s=>{s.delete(k)})}
+};
+function afterRender(){for(const im of document.querySelectorAll('img[data-ph]'))PH.get(im.dataset.ph).then(v=>{if(typeof v==='string')im.src=v;else im.remove()})}
+function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.72))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
+function numL(x){let s=String(x==null?'':x).replace(/[^\d.,]/g,'');if(/^\d{1,3}([.,]\d{3})+$/.test(s))s=s.replace(/[.,]/g,'');else s=s.replace(',','.');const v=parseFloat(s);return isNaN(v)?null:v}
+function parseAI(txt){
+  const m=String(txt).replace(/\*/g,'').match(/FACTUS\s*\|([^\n]+)/i);if(!m)return null;
+  const p=m[1].split('|').map(x=>x.trim());if(p.length<6)return null;
+  const a=numL(p[1]),b=numL(p[2]);if(a==null||b==null)return null;
+  return{n:p[0]||'Comida',k:Math.round((a+b)/2),r:[Math.round(Math.min(a,b)),Math.round(Math.max(a,b))],P:numL(p[3])||0,C:numL(p[4])||0,F:numL(p[5])||0};
+}
+const copyTxt=(v,id)=>(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{const ta=document.getElementById(id);if(ta){ta.select();try{document.execCommand('copy');toast(t('copied'))}catch(x){}}});
+const mline=e=>{const a=t('ab');return `${e.r?`${fmt(e.r[0])}–${fmt(e.r[1])}`:fmt(e.k)} kcal · ${a[0]} ${fmt(e.P)} · ${a[1]} ${fmt(e.C)} · ${a[2]} ${fmt(e.F)}`};
+
+function gramsOf(a){const v=numL(a.amt);if(v==null||v<=0)return 0;return a.u==='g'?v:v*FOOD[a.sel][8]}
+function prevHTML(){const a=S.ma,g=gramsOf(a);if(!g)return `<p class="hint">—</p>`;return `<p class="mprev">${mline(fmac(a.sel,g))}</p>`}
+function resHTML(){
+  const a=S.ma;let ids,head='';
+  if(!a.q.trim()){ids=(S.saved.recent||[]).filter(i=>FOOD[i]);if(!ids.length)return '';head=`<p class="hint">${t('recent')}</p>`}
+  else{ids=fsearch(a.q);if(!ids.length)return `<p class="hint">${t('noRes')}</p>`}
+  return head+`<div class="fres">${ids.map(i=>{const f=FOOD[i];return `<button type="button" data-fi="${i}"><b>${esc(fname(f))}</b><span>${esc(fport(f))} · ${fmt(f[2]*f[8]/100)} kcal</span></button>`}).join('')}</div>`;
+}
+
+Object.assign(V,{
+meals(){
+  const p=S.saved.p;if(!p)return V.home();
+  const r=calc(p),day=S.mday||today(),L=(S.saved.meals||{})[day]||[];
+  const tot=L.reduce((a,e)=>({k:a.k+e.k,P:a.P+e.P,C:a.C+e.C,F:a.F+e.F}),{k:0,P:0,C:0,F:0});
+  const lbl=day===today()?t('today'):day===shiftD(today(),-1)?t('yest'):new Date(day+'T12:00').toLocaleDateString(es_()?'es-CO':'en-US',{weekday:'long',day:'numeric',month:'short'});
+  const left=Math.round(r.kcal-tot.k);
+  let msg;
+  if(!L.length)msg=t('mEmpty');
+  else if(left>=0){msg=left<=r.kcal*0.1?t('mOk'):t('mLeft')(fmt(left));const pg=Math.round(r.P-tot.P);if(pg>=20)msg+=' '+t('mProt')(pg,protIdea())}
+  else msg=-left<=r.kcal*0.1?t('mOver1'):t('mOver2');
+  const bars=[[t('P'),tot.P,r.P,'#FFD21F'],[t('C'),tot.C,r.C,'#F5F3EE'],[t('F'),tot.F,r.F,'#FF7A1A']];
+  const pct=(a,b)=>Math.min(100,Math.round(a/b*100));
+  return `${navT('m')}<h2>${t('mT')}</h2>
+  <div class="dnav"><button type="button" data-mday="-1" aria-label="‹">‹</button><b>${esc(lbl)}</b><button type="button" data-mday="1" aria-label="›" ${day>=today()?'disabled':''}>›</button></div>
+  <div class="kcal"><p class="big">${fmt(tot.k)} <small>/ ${fmt(r.kcal)} kcal</small></p>
+   <div class="bar" style="background:rgba(11,11,12,.18)"><i style="width:${pct(tot.k,r.kcal)}%;background:${left<0?'#B3261E':'#0B0B0C'}"></i></div>
+   <p>${left>=0?t('left')(fmt(left)):t('over')(fmt(-left))}</p></div>
+  <div class="card">${bars.map(([n,a,b,c])=>`<div class="mac"><div><b>${n}</b><span>${fmt(a)} ${t('of')} ${fmt(b)} g</span></div><div class="bar"><i style="width:${pct(a,b)}%;background:${c}"></i></div></div>`).join('')}</div>
+  ${say(esc(msg))}
+  ${[0,1,2,3].map(m=>{const E=L.filter(e=>e.m===m);return `<div class="card meal"><div class="mh"><b>${t('meals')[m]}</b><span>${E.length?fmt(E.reduce((s,e)=>s+e.k,0))+' kcal':''}</span></div>
+   ${E.map(e=>`<div class="ment">${e.ph?`<img data-ph="${e.id}" alt="">`:''}<div style="flex:1;min-width:0"><b>${esc(enm(e))}</b><span>${e.g?fmt(e.g)+' g · ':''}${mline(e)}</span></div><button type="button" class="x" data-mdel="${e.id}" aria-label="${t('del')}">×</button></div>`).join('')}
+   <button type="button" class="btn sec" data-madd="${m}" style="min-height:46px">${t('add')}</button></div>`}).join('')}
+  <p class="hint" style="text-align:center">${t('mNote')}</p>`;
+},
+madd(){
+  const a=S.ma;if(!a||!S.saved.p)return V.meals();
+  let body='';
+  if(a.mode===0){
+    if(a.sel!=null){const f=FOOD[a.sel];
+      body=`<div class="card"><b style="font-size:18px">${esc(fname(f))}</b>${f[9]==='d'?`<p class="hint">${t('dish')}</p>`:''}
+      <div class="tabs">${[['p',t('portions')],['g',t('grams')]].map(([k,l])=>`<button type="button" class="${a.u===k?'on':''}" data-mu="${k}">${l}</button>`).join('')}</div>
+      <label>${t('qty')}<input type="text" inputmode="decimal" id="mAmt" value="${esc(a.amt)}"></label>
+      <p class="hint">${esc(t('onePort')(fport(f),f[8]))}</p>
+      <div id="mPrev">${prevHTML()}</div>
+      <button class="btn" id="mAddDb">${t('addB')}</button>
+      <button type="button" class="btn sec" data-fi="-1">${t('otherF')}</button></div>`;
+    }else body=`<input type="text" id="mQ" placeholder="${esc(t('searchPh'))}" value="${esc(a.q)}" autocomplete="off"><div id="mRes">${resHTML()}</div>`;
+  }else if(a.mode===1){
+    const ai=a.ai;
+    body=`<div class="card"><p>${t('aiS1')}</p>
+      <label>${t('aiDesc')}<input type="text" id="mDesc" placeholder="${esc(t('aiDescPh'))}" value="${esc(a.desc||'')}"></label>
+      <textarea readonly id="mPrompt">${esc(t('prompt')(a.desc||''))}</textarea>
+      <button type="button" class="btn" id="mCopy">${t('copyP')}</button>
+      <p>${t('aiS2')}</p><p>${t('aiS3')}</p>
+      <textarea id="mAns" placeholder="${esc(t('pasteA'))}">${esc(a.ans||'')}</textarea>
+      ${a.aiErr?`<p class="err">${t('aiBad')}</p>`:''}
+      <button type="button" class="btn sec" id="mRead">${t('readA')}</button></div>
+      ${ai?`<div class="card"><b style="font-size:18px">${esc(ai.n)}</b><p class="mprev">${mline(ai)}</p><p class="hint">${t('aiRange')(fmt(ai.r[0]),fmt(ai.r[1]))}</p><button class="btn" id="mAddAI">${t('addB')}</button></div>`:''}`;
+  }else{
+    const m=a.man,ab=t('ab');
+    body=`<div class="card"><label>${t('nameL')}<input type="text" id="mn_n" value="${esc(m.n||'')}"></label>
+      <label>${t('kcalL')}<input type="text" inputmode="decimal" id="mn_k" value="${esc(m.k||'')}"></label>
+      <div class="row">${['P','C','F'].map((k,i)=>`<label style="flex:1">${ab[i]} (g)<input type="text" inputmode="decimal" id="mn_${k}" value="${esc(m[k]||'')}"></label>`).join('')}</div>
+      ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+      <button class="btn" id="mAddMan">${t('addB')}</button></div>`;
+  }
+  return `<h2>${t('addT')}</h2>
+  <label>${t('which')}</label>
+  <div class="pick mpick">${t('meals').map((n,i)=>`<button type="button" class="opt${a.meal===i?' on':''}" data-mm="${i}"><b>${n}</b></button>`).join('')}</div>
+  ${a.ph?`<div class="card" style="padding:10px"><img src="${a.ph}" class="mphoto" alt=""><button type="button" class="btn sec" id="mPhX" style="min-height:44px">${t('photoX')}</button></div>`
+   :`<label class="btn sec" for="mPh" style="cursor:pointer">${t('photoB')}</label><input type="file" accept="image/*" id="mPh" class="vh">`}
+  <div class="tabs">${t('modes').map((l,i)=>`<button type="button" class="${a.mode===i?'on':''}" data-mmode="${i}">${l}</button>`).join('')}</div>
+  ${body}
+  <button type="button" class="btn sec" data-go="meals">${t('back')}</button>`;
+}
+});
+
+const rerender=()=>{const y=window.scrollY;render();window.scrollTo(0,y)};
+async function addEntry(e){
+  const a=S.ma,day=S.mday||today();
+  e.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);e.m=a.meal;
+  if(a.ph){const ok=await PH.put(e.id,a.ph);if(ok)e.ph=1}
+  S.saved.meals=S.saved.meals||{};(S.saved.meals[day]=S.saved.meals[day]||[]).push(e);
+  saveLS();toast(t('added'));S.ma=null;go('meals');
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button');if(!el)return;const a=S.ma;
+  if(el.dataset.go==='meals'&&!S.mday)S.mday=today();
+  if(el.dataset.mday){const d=shiftD(S.mday||today(),+el.dataset.mday);if(d<=today()){S.mday=d;render()}return}
+  if(el.dataset.madd!=null){S.ma={meal:+el.dataset.madd,mode:0,q:'',sel:null,amt:'1',u:'p',man:{},ph:null};go('madd');return}
+  if(el.dataset.mdel){const day=S.mday||today(),L=(S.saved.meals||{})[day]||[];S.saved.meals[day]=L.filter(x=>x.id!==el.dataset.mdel);PH.del(el.dataset.mdel);saveLS();rerender();return}
+  if(!a||S.step!=='madd')return;
+  if(el.dataset.mm!=null){a.meal=+el.dataset.mm;rerender();return}
+  if(el.dataset.mmode!=null){a.mode=+el.dataset.mmode;S.err='';rerender();return}
+  if(el.dataset.fi!=null){const i=+el.dataset.fi;if(i<0){a.sel=null;rerender();setTimeout(()=>{const q=document.getElementById('mQ');if(q)q.focus()},0)}else{a.sel=i;a.u='p';a.amt='1';render();window.scrollTo(0,0)}return}
+  if(el.dataset.mu){const g=gramsOf(a);a.u=el.dataset.mu;a.amt=a.u==='g'?String(Math.round(g||FOOD[a.sel][8])):String(Math.round((g/FOOD[a.sel][8]||1)*4)/4);rerender();return}
+  if(el.id==='mPhX'){a.ph=null;rerender();return}
+  if(el.id==='mAddDb'){const g=gramsOf(a);if(!g){toast(t('fill'));return}const m=fmac(a.sel,g);
+    S.saved.recent=[a.sel].concat((S.saved.recent||[]).filter(x=>x!==a.sel)).slice(0,8);
+    addEntry({fi:a.sel,n:FOOD[a.sel][0],g:Math.round(g),k:m.k,P:m.P,C:m.C,F:m.F});return}
+  if(el.id==='mCopy'){copyTxt(t('prompt')(a.desc||''),'mPrompt');return}
+  if(el.id==='mRead'){a.ai=parseAI(a.ans||'');a.aiErr=!a.ai;rerender();return}
+  if(el.id==='mAddAI'&&a.ai){addEntry(Object.assign({},a.ai));return}
+  if(el.id==='mAddMan'){const m=a.man,k=numL(m.k);if(!(m.n||'').trim()||k==null){S.err=t('fillM');rerender();return}
+    addEntry({n:m.n.trim().slice(0,80),k:Math.round(k),P:numL(m.P)||0,C:numL(m.C)||0,F:numL(m.F)||0});return}
+});
+document.addEventListener('input',e=>{
+  const a=S.ma,id=e.target.id;if(!a||S.step!=='madd')return;
+  if(id==='mQ'){a.q=e.target.value;document.getElementById('mRes').innerHTML=resHTML()}
+  else if(id==='mAmt'){a.amt=e.target.value;document.getElementById('mPrev').innerHTML=prevHTML()}
+  else if(id==='mDesc'){a.desc=e.target.value;document.getElementById('mPrompt').value=t('prompt')(a.desc)}
+  else if(id==='mAns'){a.ans=e.target.value}
+  else if(id.startsWith('mn_'))a.man[id.slice(3)]=e.target.value;
+});
+document.addEventListener('change',e=>{
+  if(e.target.id!=='mPh'||!S.ma)return;const f=e.target.files&&e.target.files[0];if(!f)return;
+  shrink(f).then(d=>{S.ma.ph=d;rerender()}).catch(()=>toast(t('photoBad')));
+});
+
+Object.assign(T.es,{
+tabProg:'Progreso',pT:'TU PROGRESO',
+wIn:u=>`Tu peso de hoy (${u})`,waistIn:u=>`Cintura (${u}, opcional)`,wSave:'GUARDAR PESO',wSaved:'¡Peso guardado!',wBad:'Escribe un peso válido.',
+wHow:'Pésate en ayunas, después de ir al baño, 3 o más veces por semana. El peso sube y baja por agua y comida; Factus usa el promedio de la semana.',
+avgW:'Promedio esta semana',chg:'Cambio desde el inicio',goalW:'Ritmo de tu plan',perW:'por semana',
+chartT:'Tu peso',lgReal:'Promedio semanal',lgPlan:'Lo esperado',lgDay:'Cada pesada',
+wkT:'Últimos 7 días',daysLog:(n)=>`${n} de 7 días con comidas registradas`,avgK:(k,t)=>`${k} kcal promedio (meta ${t})`,avgP:(p,t)=>`${p} g de proteína promedio (meta ${t})`,
+trains:(n,t)=>`${n} de ${t} entrenamientos registrados`,
+need:'Registra tu peso al menos 4 veces en 2 semanas y te diré si vas al ritmo de tu plan.',
+recent:'Ya hicimos un ajuste hace poco. Dale al menos 2 semanas para ver cómo responde tu cuerpo.',
+onTrack:'¡Vas al ritmo de tu plan! Sigue igual, no hay que cambiar nada.',
+adher:'Tus registros muestran que estás comiendo más de tu meta. Antes de bajar calorías, intenta acercarte a tu plan una o dos semanas. Si no registras todo, sé honesto: así el ajuste sale bien.',
+slowL:(a,t)=>`Estás bajando ${a} por semana y tu plan es ${t}. Es normal que el cuerpo se adapte. Te propongo comer 100 kcal menos al día, quitándolas de carbohidratos y grasas.`,
+gainL:'Tu peso está subiendo y tu meta es bajar grasa. Te propongo comer 150 kcal menos al día.',
+fastL:(a,t)=>`Estás bajando ${a} por semana y tu plan es ${t}. Muy rápido puedes perder músculo. Te propongo comer 100 kcal más al día.`,
+slowG:(a,t)=>`Estás subiendo ${a} por semana y tu plan es ${t}. Te propongo comer 150 kcal más al día, en carbohidratos.`,
+lossG:'Tu peso está bajando y tu meta es subir masa. Te propongo comer 200 kcal más al día.',
+fastG:(a,t)=>`Estás subiendo ${a} por semana y tu plan es ${t}. Así sumas más grasa de la necesaria. Te propongo comer 100 kcal menos al día.`,
+floorL:'Ya estás en el mínimo seguro de calorías. En vez de comer menos, suma pasos: 2.000 pasos más al día equivalen a cerca de 80–100 kcal.',
+apply:n=>`APLICAR ${n>0?'+':''}${n} KCAL`,applied:'¡Plan ajustado! Mira tu nuevo plan.',
+newW:(w)=>`Tu peso cambió bastante desde que calculaste el plan. Actualízalo con tu peso actual (${w}) para que las cuentas sigan exactas.`,upd:'ACTUALIZAR MI PLAN',updated:'¡Plan actualizado con tu peso actual!',
+hKadj:'Ajuste por tu progreso',hist:'Historial',noW:'Aún no tienes pesos registrados.',delW:'Borrar'
+});
+Object.assign(T.en,{
+tabProg:'Progress',pT:'YOUR PROGRESS',
+wIn:u=>`Today's weight (${u})`,waistIn:u=>`Waist (${u}, optional)`,wSave:'SAVE WEIGHT',wSaved:'Weight saved!',wBad:'Type a valid weight.',
+wHow:'Weigh yourself fasted, after using the bathroom, 3 or more times a week. Weight goes up and down with water and food; Factus uses the weekly average.',
+avgW:'Average this week',chg:'Change since start',goalW:'Your plan pace',perW:'per week',
+chartT:'Your weight',lgReal:'Weekly average',lgPlan:'Expected',lgDay:'Each weigh-in',
+wkT:'Last 7 days',daysLog:n=>`${n} of 7 days with meals logged`,avgK:(k,t)=>`${k} kcal average (goal ${t})`,avgP:(p,t)=>`${p} g protein average (goal ${t})`,
+trains:(n,t)=>`${n} of ${t} workouts logged`,
+need:'Log your weight at least 4 times over 2 weeks and I will tell you if you are on your plan pace.',
+recent:'We adjusted recently. Give it at least 2 weeks to see how your body responds.',
+onTrack:'You are on your plan pace! Keep going, nothing to change.',
+adher:'Your logs show you are eating above your goal. Before cutting calories, try to get closer to your plan for a week or two. If you are not logging everything, be honest: that is how the adjustment works.',
+slowL:(a,t)=>`You are losing ${a} a week and your plan is ${t}. It is normal for the body to adapt. I suggest eating 100 kcal less a day, from carbs and fat.`,
+gainL:'Your weight is going up and your goal is to lose fat. I suggest eating 150 kcal less a day.',
+fastL:(a,t)=>`You are losing ${a} a week and your plan is ${t}. Going too fast can cost you muscle. I suggest eating 100 kcal more a day.`,
+slowG:(a,t)=>`You are gaining ${a} a week and your plan is ${t}. I suggest eating 150 kcal more a day, from carbs.`,
+lossG:'Your weight is going down and your goal is to build muscle. I suggest eating 200 kcal more a day.',
+fastG:(a,t)=>`You are gaining ${a} a week and your plan is ${t}. That adds more fat than needed. I suggest eating 100 kcal less a day.`,
+floorL:'You are already at the safe calorie minimum. Instead of eating less, add steps: 2,000 more steps a day is about 80–100 kcal.',
+apply:n=>`APPLY ${n>0?'+':''}${n} KCAL`,applied:'Plan adjusted! Check your new plan.',
+newW:w=>`Your weight changed quite a bit since you made your plan. Update it with your current weight (${w}) so the numbers stay accurate.`,upd:'UPDATE MY PLAN',updated:'Plan updated with your current weight!',
+hKadj:'Progress adjustment',hist:'History',noW:'No weights logged yet.',delW:'Delete'
+});
+
+const dayN=s=>Math.round(new Date(s+'T12:00').getTime()/864e5);
+const wlog=()=>(S.saved.wlog||[]).slice().sort((a,b)=>a.d<b.d?-1:1);
+const wk2=kg=>`${fmt(Math.abs(wU(kg)),2)} ${wL()}`;
+function trend(){
+  const L=wlog(),t0=dayN(today()),R=L.filter(x=>t0-dayN(x.d)<=21);
+  if(R.length<4||dayN(R[R.length-1].d)-dayN(R[0].d)<13)return null;
+  const xs=R.map(x=>dayN(x.d)),ys=R.map(x=>x.w),mx=xs.reduce((a,b)=>a+b)/xs.length,my=ys.reduce((a,b)=>a+b)/ys.length;
+  let n=0,d=0;xs.forEach((x,i)=>{n+=(x-mx)*(ys[i]-my);d+=(x-mx)**2});
+  return d?n/d*7:null;
+}
+function last7(){
+  const t0=dayN(today()),M=S.saved.meals||{},days=Object.keys(M).filter(k=>t0-dayN(k)<7&&t0>=dayN(k)&&(M[k]||[]).length);
+  const sum=days.map(k=>M[k].reduce((a,e)=>({k:a.k+e.k,P:a.P+e.P}),{k:0,P:0}));
+  const tr=new Set();for(const L of Object.values(S.saved.log||{}))for(const e of L)if(t0-dayN(e.d)<7)tr.add(e.d);
+  return{n:days.length,k:days.length?sum.reduce((a,b)=>a+b.k,0)/days.length:0,P:days.length?sum.reduce((a,b)=>a+b.P,0)/days.length:0,tr:tr.size};
+}
+function advice(){
+  const p=S.saved.p,r=calc(p),tw=calc(Object.assign({},p,{kadj:0})).wk,a=trend(),l7=last7();
+  if(a==null)return{msg:t('need')};
+  if(p.kat&&dayN(today())-dayN(p.kat)<14)return{msg:t('recent')};
+  if(p.goal===0){
+    const ratio=a/tw;
+    if(ratio>=0.5&&ratio<=1.5)return{msg:t('onTrack')};
+    if(ratio<0.5&&l7.n>=4&&l7.k>r.kcal*1.1)return{msg:t('adher')};
+    if(a>=0.1)return tryAdj(-150,t('gainL'));
+    if(ratio<0.5)return tryAdj(-100,t('slowL')(wk2(Math.min(a,0)),wk2(tw)));
+    return tryAdj(100,t('fastL')(wk2(a),wk2(tw)));
+  }else{
+    const ratio=a/tw;
+    if(ratio>=0.5&&ratio<=1.75)return{msg:t('onTrack')};
+    if(a<=-0.1)return tryAdj(200,t('lossG'));
+    if(ratio<0.5)return tryAdj(150,t('slowG')(wk2(Math.max(a,0)),wk2(tw)));
+    return tryAdj(-100,t('fastG')(wk2(a),wk2(tw)));
+  }
+}
+function tryAdj(n,msg){
+  const p=S.saved.p,now=calc(p).kcal,nx=calc(Object.assign({},p,{kadj:(p.kadj||0)+n})).kcal;
+  if(n<0&&nx>now-20)return{msg:t('floorL')};
+  return{msg,n};
+}
+function chart(){
+  const p=S.saved.p,L=wlog();if(!L.length)return '';
+  const tw=calc(Object.assign({},p,{kadj:0,w:p.w0||p.w})).wk,w0=p.w0||p.w,d0=dayN(p.at0||p.at),dN=Math.max(dayN(today()),d0+56);
+  const W={};for(const x of L){if(dayN(x.d)<d0)continue;const k=Math.floor((dayN(x.d)-d0)/7);(W[k]=W[k]||[]).push(x.w)}
+  const avg=Object.keys(W).map(Number).sort((a,b)=>a-b).map(k=>[d0+k*7+3.5,W[k].reduce((a,b)=>a+b)/W[k].length]);
+  const plan=[[d0,w0],[dN,w0+tw*(dN-d0)/7]];
+  const ys=L.map(x=>x.w).concat(plan.map(x=>x[1]));let lo=Math.min(...ys),hi=Math.max(...ys);const pad=Math.max(0.6,(hi-lo)*0.15);lo-=pad;hi+=pad;
+  const X=x=>24+(x-d0)/(dN-d0)*300,Y=y=>12+(hi-y)/(hi-lo)*150;
+  const pts=a=>a.map(([x,y])=>`${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(' ');
+  const yt=[lo+pad,(lo+hi)/2,hi-pad];
+  return `<div class="card"><b>${t('chartT')}</b><svg viewBox="0 0 340 186" style="width:100%;height:auto" role="img" aria-label="${t('chartT')}">
+   ${yt.map(y=>`<line x1="24" x2="324" y1="${Y(y)}" y2="${Y(y)}" stroke="#333336"/><text x="0" y="${Y(y)+4}" fill="#A8A8A8" font-size="10">${fmt(wU(y),1)}</text>`).join('')}
+   <polyline points="${pts(plan)}" fill="none" stroke="#A8A8A8" stroke-width="2" stroke-dasharray="5 5"/>
+   ${L.map(x=>`<circle cx="${X(dayN(x.d)).toFixed(1)}" cy="${Y(x.w).toFixed(1)}" r="2.5" fill="#F5F3EE" opacity=".45"/>`).join('')}
+   <polyline points="${pts(avg)}" fill="none" stroke="#FFD21F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+   ${avg.map(([x,y])=>`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="4" fill="#FFD21F"/>`).join('')}
+   <text x="24" y="182" fill="#A8A8A8" font-size="10">${t('week')(1)}</text><text x="324" y="182" fill="#A8A8A8" font-size="10" text-anchor="end">${t('week')(Math.ceil((dN-d0+1)/7))}</text></svg>
+   <div class="lg"><span><i style="background:#FFD21F"></i>${t('lgReal')}</span><span><i style="background:#A8A8A8"></i>${t('lgPlan')}</span><span><i style="background:#F5F3EE;opacity:.45;border-radius:50%"></i>${t('lgDay')}</span></div></div>`;
+}
+
+Object.assign(V,{
+progress(){
+  const p=S.saved.p;if(!p)return V.home();
+  const r=calc(p),tw=calc(Object.assign({},p,{kadj:0})).wk,L=wlog(),u=wL(),cu=S.saved.units==='lb'?'in':'cm',l7=last7();
+  const t0=dayN(today()),wkL=L.filter(x=>t0-dayN(x.d)<7),cur=wkL.length?wkL.reduce((a,b)=>a+b.w,0)/wkL.length:null;
+  const ad=advice();
+  const big=cur!=null&&Math.abs(cur-p.w)>=0.03*p.w;
+  const sign=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(wU(v)),1)+' '+u;
+  return `${navT('g')}<h2>${t('pT')}</h2>
+  <div class="card"><div class="row"><label style="flex:1">${t('wIn')(u)}<input type="text" inputmode="decimal" id="wNow"></label>
+   <label style="flex:1">${t('waistIn')(cu)}<input type="text" inputmode="decimal" id="wWaist"></label></div>
+   ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
+   <button class="btn" id="wGo">${t('wSave')}</button><p class="hint">${t('wHow')}</p></div>
+  ${cur!=null?`<div class="tiles"><div class="tile"><p class="big">${fmt(wU(cur),1)} ${u.toUpperCase()}</p><p>${t('avgW')}</p></div>
+   <div class="tile"><p class="big">${sign(cur-(p.w0||p.w))}</p><p>${t('chg')} · ${t('goalW')}: ${tw<0?'−':'+'}${wk2(tw)} ${t('perW')}</p></div></div>`:''}
+  ${chart()}
+  ${say(esc(ad.msg))}
+  ${ad.n?`<button class="btn" id="kApply" data-n="${ad.n}">${t('apply')(ad.n)}</button>`:''}
+  ${big?`<p class="note">${esc(t('newW')(fmt(wU(cur),1)+' '+u))}</p><button class="btn sec" id="wUpd">${t('upd')}</button>`:''}
+  <div class="card"><b>${t('wkT')}</b>
+   <p>🍽️ ${t('daysLog')(l7.n)}</p>
+   ${l7.n?`<p>🔥 ${t('avgK')(fmt(l7.k),fmt(r.kcal))}</p><p>💪 ${t('avgP')(fmt(l7.P),fmt(r.P))}</p>`:''}
+   <p>🏋️ ${t('trains')(l7.tr,p.days)}</p></div>
+  <details><summary>${t('hist')}</summary>${L.length?`<table>${L.slice().reverse().slice(0,30).map(x=>`<tr><td>${x.d}</td><td>${fmt(wU(x.w),1)} ${u}${x.c?` · ${fmt(S.saved.units==='lb'?x.c/IN:x.c,1)} ${cu}`:''}</td><td style="text-align:right"><button type="button" class="x" data-wdel="${x.d}" aria-label="${t('delW')}">×</button></td></tr>`).join('')}</table>`:`<p class="hint">${t('noW')}</p>`}</details>`;
+}
+});
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button');if(!el)return;
+  if(el.id==='wGo'){const v=num('wNow'),c=num('wWaist'),lb=S.saved.units==='lb';const kg=v==null?null:(lb?v/LB:v);
+    if(!(kg>=35&&kg<=250)){S.err=t('wBad');render();return}
+    const d=today(),L=(S.saved.wlog||[]).filter(x=>x.d!==d);const it={d,w:Math.round(kg*100)/100};if(c)it.c=Math.round((lb?c*IN:c)*10)/10;
+    L.push(it);S.saved.wlog=L.slice(-400);saveLS();S.err='';toast(t('wSaved'));render();return}
+  if(el.dataset.wdel){S.saved.wlog=(S.saved.wlog||[]).filter(x=>x.d!==el.dataset.wdel);saveLS();const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(el.id==='kApply'){const p=S.saved.p;p.kadj=(p.kadj||0)+(+el.dataset.n);p.kat=today();saveLS();toast(t('applied'));go('result');return}
+  if(el.id==='wUpd'){const p=S.saved.p,t0=dayN(today()),wk=wlog().filter(x=>t0-dayN(x.d)<7);if(!wk.length)return;
+    const cur=wk.reduce((a,b)=>a+b.w,0)/wk.length;const lost=p.w-cur;
+    if(p.goal===0&&lost>0){const mg=Math.max(p.w*p.bf-lost*0.75,0.05*cur);p.bf=mg/cur}
+    if(!p.w0){p.w0=p.w;p.at0=p.at}p.w=Math.round(cur*10)/10;p.at=today();saveLS();toast(t('updated'));go('result');return}
+});
+
+function render(){
+  document.documentElement.lang=S.saved.lang;
+  app.innerHTML=V[S.step]();
+  for(const b of document.querySelectorAll('#unitTg button'))b.classList.toggle('on',b.dataset.u===S.saved.units);
+  for(const b of document.querySelectorAll('#langTg button'))b.classList.toggle('on',b.dataset.l===S.saved.lang);
+  document.getElementById('foot').innerHTML=`${t('by')}<br>${t('guide')}<br><button type="button" data-go="terms">${t('terms')}</button>`;
+  afterRender();
+}
+const go=s=>{S.err='';S.step=s;render();window.scrollTo(0,0)};
+const num=id=>{const e=document.getElementById(id);if(!e)return undefined;const v=parseFloat(String(e.value).replace(',','.'));return isNaN(v)?undefined:v};
+const keep=()=>{
+  const d=S.d,lb=S.saved.units==='lb';
+  if(S.step==='health'){d.age=num('age')}
+  if(S.step==='data'){
+    const w=num('w');d.w=w==null?undefined:(lb?w/LB:w);
+    if(lb){const f=num('hft'),i=num('hin');d.h=f==null?undefined:(f*12+(i||0))*IN}else d.h=num('hcm');
+  }
+  if(S.step==='fat'){d.neck=num('neck');d.waist=num('waist');d.hip=num('hip');const g=document.getElementById('tgt');if(g)d.tgt=g.value?g.value/100:undefined}
+};
+
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,input[type=checkbox]');if(!el)return;
+  const d=S.d;
+  if(el.dataset.u&&el.closest('#unitTg')){keep();if(S.step==='fat'&&d.neck){const k=el.dataset.u==='lb'?1/IN:IN;if(S.saved.units!==el.dataset.u){for(const f of['neck','waist','hip'])if(d[f])d[f]=Math.round(d[f]*k*10)/10}}S.saved.units=el.dataset.u;saveLS();render();return}
+  if(el.dataset.l){keep();S.saved.lang=el.dataset.l;saveLS();render();return}
+  if(el.id==='logo'){go('home');return}
+  if(el.dataset.coach){S.saved.coach=el.dataset.coach;saveLS();render();return}
+  if(el.dataset.go){keep();go(el.dataset.go);return}
+  if(el.dataset.tab){keep();d.bfTab=el.dataset.tab;render();return}
+  if(el.dataset.set){keep();const k=el.dataset.set,v=+el.dataset.v;
+    if(k==='sexI'){d.sex=v===0?'m':'f';if(d.sex==='m')d.preg=0;d.sil=undefined}
+    else if(k==='place'||k==='min'){S.saved.rt=S.saved.rt||{};S.saved.rt[k]=v;if(k==='place')S.saved.rt.swap={};saveLS()}
+    else if(k==='preg')d.preg=v===0?1:0;else if(k==='eatD')d.eatD=v===0?1:0;else d[k]=v;
+    render();return}
+  if(el.id==='acc'){d.acc=el.checked;document.getElementById('termsGo').disabled=!el.checked;return}
+  if(el.dataset.cond!=null){const i=+el.dataset.cond;d.conds=(d.conds||[]).filter(x=>x!==i);if(el.checked){d.conds.push(i);d.noCond=false;const n=document.getElementById('noCond');if(n)n.checked=false}return}
+  if(el.id==='noCond'){d.noCond=el.checked;if(el.checked){d.conds=[];for(const c of document.querySelectorAll('[data-cond]'))c.checked=false}return}
+
+  if(el.dataset.day!=null){S.day=+el.dataset.day;S.open=null;go('rday');return}
+  if(el.dataset.tech){S.open=S.open===el.dataset.tech?null:el.dataset.tech;const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(el.dataset.swap){const rt=S.saved.rt;rt.swap=rt.swap||{};rt.swap[el.dataset.swap]=(rt.swap[el.dataset.swap]||0)+1;saveLS();const y=window.scrollY;render();window.scrollTo(0,y);return}
+  if(el.id==='rtGo'){const rt=S.saved.rt||{};if(rt.place==null||!rt.min){S.err=t('fill');render();return}if(!rt.start)rt.start=new Date().toLocaleDateString('en-CA');saveLS();go('routine');return}
+  if(el.id==='saveW'){const wk=buildWeek(),d=wk[S.day]||wk[0],lb=S.saved.units==='lb',today=new Date().toLocaleDateString('en-CA');S.saved.log=S.saved.log||{};
+    for(const it of d.items){const s=[];for(let i=0;i<10;i++){const r=document.querySelector(`[data-r="${it.key}_${i}"]`);if(!r)break;const rv=parseFloat(r.value);if(isNaN(rv))continue;const w=document.querySelector(`[data-w="${it.key}_${i}"]`);let wv=w?parseFloat(String(w.value).replace(',','.')):0;if(isNaN(wv))wv=0;if(lb)wv=wv/LB;s.push([Math.round(wv*100)/100,rv])}
+      if(s.length){const L=S.saved.log[it.key]=S.saved.log[it.key]||[];if(L.length&&L[L.length-1].d===today)L.pop();L.push({d:today,s});if(L.length>30)L.shift()}}
+    saveLS();toast(t('saved'));go('routine');return}
+  if(el.id==='termsGo'){go('health');return}
+  if(el.id==='healthGo'){keep();
+    if(!d.sex||d.age==null||d.eatD==null||(d.sex==='f'&&d.preg==null)||(!d.noCond&&!(d.conds||[]).length)){S.err=t('fill');render();return}
+    if(d.age<18){d.why='blockMinor';go('blocked');return}
+    if(d.preg===1){d.why='blockPreg';go('blocked');return}
+    if(d.eatD===1){d.why='blockEat';go('blocked');return}
+    d.cond=(d.conds||[]).length>0;go(d.cond?'condw':'data');return}
+  if(el.id==='dataGo'){keep();
+    if(!(d.w>=35&&d.w<=250)||!(d.h>=130&&d.h<=220)||d.act==null||d.days==null||d.goal==null||d.level==null||(d.goal===0&&d.rate==null)){S.err=t('fill');render();return}
+    if(!d.bfTab)d.bfTab='tape';go('fat');return}
+  if(el.id==='fatGo'){keep();const bf=bfFrom(d);if(bf==null){S.err=t('fill');render();return}
+    S.saved.p={sex:d.sex,age:d.age,w:d.w,h:d.h,bf,act:d.act,days:d.days,goal:d.goal,rate:d.rate||0,level:d.level,cond:!!d.cond,tgt:d.tgt,at:new Date().toLocaleDateString('en-CA')};
+    saveLS();go('result');return}
+  if(el.id==='bkCopy'){const v=document.getElementById('bkOut').value;
+    (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast(t('copied'))).catch(()=>{const ta=document.getElementById('bkOut');ta.select();try{document.execCommand('copy');toast(t('copied'))}catch(x){}});return}
+  if(el.id==='bkDl'){try{const b=new Blob([document.getElementById('bkOut').value],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='factus-respaldo.json';document.body.appendChild(a);a.click();a.remove()}catch(x){}return}
+  if(el.id==='bkImp'){try{const o=JSON.parse(document.getElementById('bkIn').value);if(o.app!=='factus'||!o.data)throw 0;S.saved=Object.assign({coach:'factus',lang:'es',units:'kg',p:null},o.data);saveLS();toast(t('impOk'));go(S.saved.p?'result':'home')}catch(x){toast(t('impBad'))}return}
+});
+if(S.saved.p)S.step='home';
+render();
+}
+</script>
+<script data-goatcounter="https://salaseitor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
