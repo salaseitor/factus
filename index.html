@@ -1769,9 +1769,9 @@ aiFree:n=>`You have ${n} AI photos left today.`,aiPriv:'The photo is sent to an 
 
 /* ================= ejercicios 3D ================= */
 const K3=new Set(["curl_db", "hammer", "curl_bb", "curl_cable", "lateral", "lateral_band", "revfly", "shpress_db", "shpress_seat", "shpress_bb", "shpress_band", "shpress_m", "arnold", "bw_squat", "goblet", "db_squat", "sq_bb", "split_bw", "split_db", "lunge_bw", "lunge_db", "rdl", "sldl_db", "deadlift", "goodmorning_band", "hipthrust", "bridge", "bridge1", "calf_step", "calf_db", "bench", "db_bench", "incline_db", "incline_bb", "floorpress", "band_bench", "fly", "machine_bench", "pushup", "pushup_inc", "pushup_dec", "pushup_tri", "dips_bench", "pulldown", "pulldown_close", "pullup", "chinup", "pullup_band", "cable_row", "row1", "row2", "row_bb", "inv_row", "facepull", "pushdown", "oh_db", "kickback", "plank", "sideplank", "deadbug", "crunch", "legraise", "revcrunch", "superman", "legpress", "legext", "legcurl", "stepup", "stepup_bw", "calf", "calf_seat", "legcurl_seat", "curl_inc", "oh_rope", "pullapart", "band_fly_back", "pallof", "lunge_rear", "smith_sq", "skull", "pecdeck", "cable_fly", "straight_pd", "hack", "jump_sq", "cable_pt", "hyperext", "legcurl_stand", "ball_curl", "calf_press", "dips_chest", "dips_tri", "lateral_cable", "rear_m", "preacher", "conc", "cable_crunch", "mountain", "russian"]);
-let f3=null,f3bad=false;window.F3V='?v=1798406892';
+let f3=null,f3bad=false;window.F3V='?v=1798412901';
 const sx3=()=>S.saved.coach==='factia'?'f':'m',lang2=()=>es_()?'es':'en';
-const get3=()=>f3||(f3=new Promise((a,b)=>{if(window.F3)return a(window.F3);const s=document.createElement('script');s.src='m3/f3.js?v=1798406892';s.onload=()=>window.F3&&window.F3.ok()?a(window.F3):b();s.onerror=b;document.head.appendChild(s)}).catch(()=>{f3bad=true;for(const e of document.querySelectorAll('.d3'))flat(e);throw 0}));
+const get3=()=>f3||(f3=new Promise((a,b)=>{if(window.F3)return a(window.F3);const s=document.createElement('script');s.src='m3/f3.js?v=1798412901';s.onload=()=>window.F3&&window.F3.ok()?a(window.F3):b();s.onerror=b;document.head.appendChild(s)}).catch(()=>{f3bad=true;for(const e of document.querySelectorAll('.d3'))flat(e);throw 0}));
 const pho=k=>`<div class="anim"><img src="img/${k}_0.jpg" alt="${esc(exName(k))}" loading="lazy"><img class="b" src="img/${k}_1.jpg" alt="" loading="lazy"></div>`;
 let flat=e=>{e.outerHTML=pho(e.dataset.k)};
 const box3=(k,g)=>!K3.has(k)||f3bad?pho(k):`<div class="d3${g?' gd':''}" data-k="${k}" ${g?'data-g="1"':''}><canvas role="img" aria-label="${esc(exName(k))}"></canvas><span class="ld">${t('d3L')}</span>${g?`<span class="bdg" hidden></span>`:''}</div>${g?'':`<p class="hint d3h">${t('d3H')}</p>`}`;
@@ -2007,10 +2007,10 @@ polB:[
 ['Seguridad','La página usa conexión segura (HTTPS). Quien pueda abrir tu celular o tu navegador también puede ver tus datos, así que usa bloqueo de pantalla.'],
 ['Vigencia','Esta política rige desde el 27 de diciembre de 2026. Tus datos se conservan en tu dispositivo hasta que los borres. Si cambia algo importante, te avisaremos dentro de Factus.']],
 delB:'BORRAR TODOS MIS DATOS',delQ:'¿Seguro? Se borra todo lo guardado en este dispositivo y no se puede recuperar.',delY:'SÍ, BORRAR TODO',delN:'NO, VOLVER',delOk:'Listo, borré tus datos.',
-inT:'Pon Factus en tu pantalla de inicio',inS:'Tu iPhone puede borrar lo que guardas si pasas unos 7 días sin abrir esta página. Pasa en Safari y también en Chrome. Con el ícono en tu pantalla de inicio, ese riesgo baja mucho.',inB:'VER CÓMO HACERLO',inX:'Ahora no',
+inT:'Agrega Factus a tu pantalla de inicio para no perder tu progreso',inS:'Tu iPhone puede borrar lo que guardas si pasas unos 7 días sin abrir esta página. Pasa en Safari y también en Chrome. Con el ícono en tu pantalla de inicio, ese riesgo baja mucho.',inB:'VER CÓMO HACERLO',inX:'Ahora no',
 inL:['Toca Compartir (el cuadrado con la flecha hacia arriba). Si no lo ves, toca primero ⋯.','Escoge “Agregar a pantalla de inicio”.','Deja activado “Abrir como app web”, si aparece, y toca Agregar.','Desde ahora abre Factus con ese ícono.'],
 inL0:'Primero guarda tu copia. El ícono empieza vacío, así que la necesitas para pasar tus datos.',inL9:'Al abrir el ícono por primera vez, toca “Ya tengo una copia” y escoge el archivo.',inC:'GUARDAR MI COPIA',
-anT:'Instala Factus en tu celular',anS:'Queda como una app y tus datos se conservan mejor.',anB:'INSTALAR',
+anT:'Agrega Factus a tu pantalla de inicio para cuidar tu progreso',anS:'Queda como una app: la abres con un toque y tus datos se conservan mejor.',anL:['Toca el menú del navegador (⋮ arriba a la derecha, o ☰ abajo).','Escoge “Agregar a la pantalla principal” o “Instalar app”.','Confirma. Desde ahora abre Factus con ese ícono: tus datos ya estarán ahí si usas el mismo navegador.'],anB:'INSTALAR',
 wvT:'Abre Factus en tu navegador',wvS:'Estás dentro de otra app y aquí se pueden perder tus datos. Toca el menú (⋯) y escoge “Abrir en el navegador”.',
 stN0:'¿Ya usabas Factus en Safari o Chrome? Este ícono empieza vacío. Toca “Ya tengo una copia” para traer tus datos.',
 rbT:'Guarda una copia',rbS:n=>n==null?'Todavía no tienes una copia de tus datos. Toma unos segundos.':`Tu última copia es de hace ${n} días.`,rbX:'Recordármelo después',
@@ -2040,10 +2040,10 @@ polB:[
 ['Security','The page uses a secure connection (HTTPS). Anyone who can open your phone or browser can also see your data, so use a screen lock.'],
 ['Validity','This policy applies from December 27, 2026. Your data stays on your device until you delete it. If something important changes, we will tell you inside Factus.']],
 delB:'DELETE ALL MY DATA',delQ:'Are you sure? Everything saved on this device is deleted and cannot be recovered.',delY:'YES, DELETE ALL',delN:'NO, GO BACK',delOk:'Done, your data was deleted.',
-inT:'Put Factus on your Home Screen',inS:'Your iPhone may delete what you save if you go about 7 days without opening this page. It happens in Safari and in Chrome too. With the icon on your Home Screen that risk drops a lot.',inB:'SHOW ME HOW',inX:'Not now',
+inT:'Add Factus to your Home Screen so you do not lose your progress',inS:'Your iPhone may delete what you save if you go about 7 days without opening this page. It happens in Safari and in Chrome too. With the icon on your Home Screen that risk drops a lot.',inB:'SHOW ME HOW',inX:'Not now',
 inL:['Tap Share (the square with the arrow pointing up). If you do not see it, tap ⋯ first.','Choose “Add to Home Screen”.','Leave “Open as Web App” on, if it appears, and tap Add.','From now on open Factus with that icon.'],
 inL0:'First save your copy. The icon starts empty, so you need it to move your data.',inL9:'The first time you open the icon, tap “I already have a copy” and choose the file.',inC:'SAVE MY COPY',
-anT:'Install Factus on your phone',anS:'It works like an app and your data is kept more reliably.',anB:'INSTALL',
+anT:'Add Factus to your Home Screen to protect your progress',anS:'It works like an app: one tap to open and your data is kept more reliably.',anL:['Tap the browser menu (⋮ at the top right, or ☰ at the bottom).','Choose “Add to Home screen” or “Install app”.','Confirm. From now on open Factus with that icon: your data will already be there if you use the same browser.'],anB:'INSTALL',
 wvT:'Open Factus in your browser',wvS:'You are inside another app and your data can be lost here. Tap the menu (⋯) and choose “Open in browser”.',
 stN0:'Did you already use Factus in Safari or Chrome? This icon starts empty. Tap “I already have a copy” to bring your data.',
 rbT:'Save a copy',rbS:n=>n==null?'You do not have a copy of your data yet. It takes a few seconds.':`Your last copy is ${n} days old.`,rbX:'Remind me later',
@@ -2057,14 +2057,15 @@ const persist=()=>{try{navigator.storage&&navigator.storage.persist&&navigator.s
 const daysA=d=>d?dayN(today())-dayN(d):null;
 const instC=()=>{if(stand())return S.saved.p||!iosD?'':`<p class="note">${t('stN0')}</p>`;
   if(inApp)return`<div class="card inst"><b>⚠️ ${t('wvT')}</b><p>${t('wvS')}</p></div>`;
-  if(S.saved.inX&&daysA(S.saved.inX)<(iosD?3:14))return'';
+  if(S.saved.inX&&daysA(S.saved.inX)<(iosD?3:7))return'';
   if(iosD)return`<div class="card inst"><b>📲 ${t('inT')}</b><p>${t('inS')}</p><button type="button" class="btn" id="inGo">${t('inB')}</button><button type="button" class="link" id="inNo">${t('inX')}</button></div>`;
-  if(bip)return`<div class="card inst"><b>📲 ${t('anT')}</b><p>${t('anS')}</p><button type="button" class="btn" id="anGo">${t('anB')}</button><button type="button" class="link" id="inNo">${t('inX')}</button></div>`;return''};
+  if(bip||/Android/.test(UA))return`<div class="card inst"><b>📲 ${t('anT')}</b><p>${t('anS')}</p><button type="button" class="btn" id="anGo">${t(bip?'anB':'inB')}</button><button type="button" class="link" id="inNo">${t('inX')}</button></div>`;return''};
 const remC=()=>{const s=S.saved;if(!s.p||(s.rbX&&daysA(s.rbX)<3))return'';const n=daysA(s.bkD),K=[...Object.values(s.log||{}).flatMap(L=>L.map(x=>x.d)),...Object.keys(s.steps||{}),...wlog().map(x=>x.d)].sort(),age=K.length?daysA(K[0]):0;if(n==null?age<3:n<7)return'';
   return`<div class="card inst"><b>💾 ${t('rbT')}</b><p>${t('rbS')(n)}</p><button type="button" class="btn sec" id="bkQ">${t('inC')}</button><button type="button" class="link" id="rbNo">${t('rbX')}</button></div>`};
 const polC=()=>S.saved.p&&S.saved.pol!==POLV?`<div class="card inst"><b>🔒 ${t('polL')}</b><p>${t('polN')}</p><button type="button" class="btn sec" data-go="policy">${t('polV')}</button></div>`:'';
 {const o=V.home;V.home=function(){return o.call(V)+instC()}}
 {const o=V.result;V.result=function(){const h=o.call(V),i=h.indexOf('</h2>');return i<0?h:h.slice(0,i+5)+polC()+(instC()||remC())+h.slice(i+5)}}
+{const o=V.progress;V.progress=function(){const h=o.call(V),i=h.indexOf('</h2>');return i<0?h:h.slice(0,i+5)+instC()+h.slice(i+5)}}
 {const o=V.terms;V.terms=function(){return o.call(V).replace('<label class="chk">',()=>`<button type="button" class="btn sec" data-go="policy">🔒 ${t('polL')}</button><label class="chk">`)}}
 V.policy=()=>`<h2>${t('polT')}</h2>${t('polB').map(([h,...P])=>`<div class="card"><b style="font-size:18px">${esc(h)}</b>${P.length>3?`<ul class="pol">${P.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:P.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`).join('')}
   ${S.saved.p&&S.saved.pol!==POLV?`<button type="button" class="btn" id="polOk">${t('polOk')}</button>`:''}<button type="button" class="btn sec" data-go="${S.polB||'home'}">${t('back')}</button><button type="button" class="link" id="delA">${t('delB')}</button>`;
@@ -2078,6 +2079,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button');
   if(el.id==='inGo'){instS();return}
   if(el.id==='inNo'){S.saved.inX=today();saveLS();rerender();return}
   if(el.id==='rbNo'){S.saved.rbX=today();saveLS();rerender();return}
+  if(el.id==='anGo'&&!bip){openS(`<h3>${t('anT')}</h3><ol class="hkl">${t('anL').map(x=>`<li>${x}</li>`).join('')}</ol><button type="button" class="btn" data-close>${t('got')}</button>`,false);return}
   if(el.id==='anGo'&&bip){const b=bip;bip=null;b.prompt();try{await b.userChoice}catch(x){}rerender();return}
   if(el.id==='bkQ'){closeS();go('backup');return}
   if(el.id==='stV'){let x='';try{x=await navigator.clipboard.readText()}catch(z){}if(x&&setSteps(x))rerender();else toast(t('stB'));return}
