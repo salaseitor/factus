@@ -7,6 +7,7 @@
 <meta name="description" content="Calculadora de nutrición, rutinas y registro de comidas. Gratis y sin crear cuenta.">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Factus"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="canonical" href="https://salaseitor.github.io/factus/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://salaseitor.github.io/factus/">
 <meta property="og:title" content="Factus: come bien y entrena con un plan"><meta property="og:description" content="Calculadora de nutrición, rutinas y registro de comidas. Gratis y sin crear cuenta.">
@@ -88,6 +89,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .mvl{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mute);margin-bottom:4px}
 .stp{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;text-align:center;font-size:12px;color:var(--mute)}.stp div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}.stp i{display:block;width:70%;min-height:3px;border-radius:5px 5px 0 0;background:#55555C}.stp i.ok{background:var(--y)}.stp small{color:var(--ink);font-size:12px}
 .hkl{display:flex;flex-direction:column;gap:10px;line-height:1.45;padding-left:22px;margin:0}.code{background:var(--bg);border-radius:10px;padding:12px;font-family:monospace;font-size:13px;word-break:break-all}.okc{color:#4BE08A;font-weight:800}.tabs.q5 button{font-size:14px;padding:0 2px}
+.card.inst{border:2px solid var(--y)}.card.inst b{font-size:18px}.pol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;line-height:1.5}#foot button+button{margin-left:14px}
 </style>
 </head>
 <body>
@@ -1103,7 +1105,8 @@ const PH={db:null,
   async run(mode,fn){const db=await this.open();if(!db)return null;return new Promise(res=>{try{const tx=db.transaction('p',mode),st=tx.objectStore('p'),q=fn(st);tx.oncomplete=()=>res(q&&q.result!==undefined?q.result:true);tx.onerror=tx.onabort=()=>res(null)}catch(e){res(null)}})},
   put(k,v){return this.run('readwrite',s=>{s.put(v,k)})},
   get(k){return this.run('readonly',s=>s.get(k))},
-  del(k){return this.run('readwrite',s=>{s.delete(k)})}
+  del(k){return this.run('readwrite',s=>{s.delete(k)})},
+  wipe(){return this.run('readwrite',s=>{s.clear()})}
 };
 function afterRender(){for(const im of document.querySelectorAll('img[data-ph]'))PH.get(im.dataset.ph).then(v=>{if(typeof v==='string')im.src=v;else im.remove()})}
 function shrink(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.72))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(file)})}
@@ -1696,8 +1699,8 @@ document.addEventListener('click',async e=>{
   if(el.dataset.phdel){openS(`<h3>${fdate(el.dataset.phdel)}</h3><p>${t('phDelQ')}</p><button type="button" class="btn" data-phyes="${el.dataset.phdel}">${t('phY')}</button><button type="button" class="btn sec" data-close>${t('bkNo')}</button>`);return}
   if(el.dataset.phyes){const d=el.dataset.phyes;for(const p of PO)await PH.del(pk(d,p));delete S.saved.pph[d];saveLS();closeS();rerender();return}
   if(el.id==='bkSave'){el.disabled=true;const c=document.getElementById('bkP'),txt=await mkCopy(!c||c.checked),f=new File([txt],`Factus - mi copia ${today()}.txt`,{type:'text/plain'});el.disabled=false;
-    if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});toast(t('bkOkS'));return}catch(x){if(x&&x.name==='AbortError')return}}
-    const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3);toast(t('bkOkS'));return}
+    if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});S.saved.bkD=today();saveLS();toast(t('bkOkS'));return}catch(x){if(x&&x.name==='AbortError')return}}
+    const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=f.name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3);S.saved.bkD=today();saveLS();toast(t('bkOkS'));return}
   if(el.id==='bkYes'&&S.bkF){useCopy(S.bkF);return}
   if(el.id==='bkNo'){S.bkF=null;render();return}
   if(el.id==='bkTxt'){const o=readCopy(document.getElementById('bkIn').value);if(o){S.bkF=o;render()}return}
@@ -1766,9 +1769,9 @@ aiFree:n=>`You have ${n} AI photos left today.`,aiPriv:'The photo is sent to an 
 
 /* ================= ejercicios 3D ================= */
 const K3=new Set(["curl_db", "hammer", "curl_bb", "curl_cable", "lateral", "lateral_band", "revfly", "shpress_db", "shpress_seat", "shpress_bb", "shpress_band", "shpress_m", "arnold", "bw_squat", "goblet", "db_squat", "sq_bb", "split_bw", "split_db", "lunge_bw", "lunge_db", "rdl", "sldl_db", "deadlift", "goodmorning_band", "hipthrust", "bridge", "bridge1", "calf_step", "calf_db", "bench", "db_bench", "incline_db", "incline_bb", "floorpress", "band_bench", "fly", "machine_bench", "pushup", "pushup_inc", "pushup_dec", "pushup_tri", "dips_bench", "pulldown", "pulldown_close", "pullup", "chinup", "pullup_band", "cable_row", "row1", "row2", "row_bb", "inv_row", "facepull", "pushdown", "oh_db", "kickback", "plank", "sideplank", "deadbug", "crunch", "legraise", "revcrunch", "superman", "legpress", "legext", "legcurl", "stepup", "stepup_bw", "calf", "calf_seat", "legcurl_seat", "curl_inc", "oh_rope", "pullapart", "band_fly_back", "pallof", "lunge_rear", "smith_sq", "skull", "pecdeck", "cable_fly", "straight_pd", "hack", "jump_sq", "cable_pt", "hyperext", "legcurl_stand", "ball_curl", "calf_press", "dips_chest", "dips_tri", "lateral_cable", "rear_m", "preacher", "conc", "cable_crunch", "mountain", "russian"]);
-let f3=null,f3bad=false;window.F3V='?v=1798402361';
+let f3=null,f3bad=false;window.F3V='?v=1798406892';
 const sx3=()=>S.saved.coach==='factia'?'f':'m',lang2=()=>es_()?'es':'en';
-const get3=()=>f3||(f3=new Promise((a,b)=>{if(window.F3)return a(window.F3);const s=document.createElement('script');s.src='m3/f3.js?v=1798402361';s.onload=()=>window.F3&&window.F3.ok()?a(window.F3):b();s.onerror=b;document.head.appendChild(s)}).catch(()=>{f3bad=true;for(const e of document.querySelectorAll('.d3'))flat(e);throw 0}));
+const get3=()=>f3||(f3=new Promise((a,b)=>{if(window.F3)return a(window.F3);const s=document.createElement('script');s.src='m3/f3.js?v=1798406892';s.onload=()=>window.F3&&window.F3.ok()?a(window.F3):b();s.onerror=b;document.head.appendChild(s)}).catch(()=>{f3bad=true;for(const e of document.querySelectorAll('.d3'))flat(e);throw 0}));
 const pho=k=>`<div class="anim"><img src="img/${k}_0.jpg" alt="${esc(exName(k))}" loading="lazy"><img class="b" src="img/${k}_1.jpg" alt="" loading="lazy"></div>`;
 let flat=e=>{e.outerHTML=pho(e.dataset.k)};
 const box3=(k,g)=>!K3.has(k)||f3bad?pho(k):`<div class="d3${g?' gd':''}" data-k="${k}" ${g?'data-g="1"':''}><canvas role="img" aria-label="${esc(exName(k))}"></canvas><span class="ld">${t('d3L')}</span>${g?`<span class="bdg" hidden></span>`:''}</div>${g?'':`<p class="hint d3h">${t('d3H')}</p>`}`;
@@ -1979,12 +1982,116 @@ document.addEventListener('click',async e=>{const el=e.target.closest('button');
 });
 addEventListener('hashchange',()=>hashSteps());setTimeout(()=>hashSteps(),400);
 
+const POLV='2026-12-27';
+Object.assign(T.es,{
+accept:'Leí y acepto los términos y la política de datos. Autorizo que Factus use en este dispositivo mis datos de salud (peso, medidas, condiciones, comidas y entrenamientos) para calcular mi plan.',
+polL:'Política de datos',polT:'POLÍTICA DE DATOS',polN:'Actualizamos la política de datos. Ahora explica con más detalle a dónde va cada dato.',polV:'LEER',polOk:'LEÍ Y ACEPTO',
+aiC:'Tengo 18 años o más y autorizo que la foto y la descripción de esta y mis próximas comidas se envíen a Puter y a Gemini, fuera de Colombia, solo para calcular lo que comí. Puedo dejar de usarlo cuando quiera.',
+polB:[
+['Lo más importante','Tus datos se quedan en tu dispositivo. Factus no tiene cuentas ni base de datos, y su creador no puede ver tu peso, tus comidas ni tus fotos. Solo sale algo de tu dispositivo en los casos que explicamos aquí.'],
+['Quién responde','El creador de Factus, en Bogotá, Colombia. Su nombre y su correo de contacto están en los Términos y condiciones. Esta política sigue la Ley 1581 de 2012 y el Decreto 1377 de 2013 de Colombia.'],
+['Qué datos usa Factus','Sexo, edad, peso, estatura, medidas, porcentaje de grasa, condiciones de salud que marques, embarazo, relación con la comida, comidas, entrenamientos, pasos, fotos de comida y fotos de progreso.','Varios son datos sensibles porque hablan de tu salud. No estás obligado a darlos, pero sin algunos Factus no puede calcular tu plan de forma segura.'],
+['Para qué los usa','Para calcular tus calorías, tu rutina y tu progreso, y para avisarte cuando un plan no es seguro para ti. No se venden, no se usan para publicidad y no se comparten con nadie para otros fines.'],
+['Cuándo sale algo de tu dispositivo',
+ 'IA con tu cuenta: si conectas Gemini, la foto de tu comida y lo que escribas van a Puter y a Google (Gemini).',
+ 'Tu propia clave de Gemini: van directo a Google, que en el uso gratis puede usarlas para mejorar sus productos.',
+ 'Otra IA: si envías la foto a ChatGPT, Claude u otra app, aplican las reglas de esa app.',
+ 'Códigos de barras y marcas: la búsqueda va a Open Food Facts.',
+ 'Visitas: GoatCounter cuenta visitas sin cookies (página, país, sitio de origen, navegador y tamaño de pantalla).',
+ 'Funcionamiento de la página: GitHub, que la aloja, y Google Fonts, que entrega las letras, reciben datos técnicos como tu dirección IP.',
+ 'Tu copia: el archivo que guardas o compartes contiene tus datos. Mándalo solo a un lugar de confianza.'],
+['Otros países','Puter, Google, GitHub, GoatCounter y Open Food Facts pueden procesar esos datos fuera de Colombia y tienen sus propias políticas. Al autorizar la IA, autorizas ese envío.'],
+['Fotos de progreso','Nunca se envían a la IA ni a ningún servicio. Solo salen de tu dispositivo si las incluyes en tu copia.'],
+['Menores de edad','Factus es para mayores de 18 años. Si eres menor, no lo uses para hacer un plan.'],
+['Tus derechos','Puedes conocer, actualizar, corregir y borrar tus datos, retirar tu permiso y pedir prueba de él. Casi todo lo haces tú mismo en la app: cambias tus datos, desconectas la IA o borras todo con el botón de abajo.','Lo que ya enviaste a otro servicio se pide borrar en ese servicio.','Para consultas o reclamos usa el correo de los Términos y condiciones. Las consultas se responden en máximo 10 días hábiles y los reclamos en máximo 15. También puedes acudir a la Superintendencia de Industria y Comercio.'],
+['Seguridad','La página usa conexión segura (HTTPS). Quien pueda abrir tu celular o tu navegador también puede ver tus datos, así que usa bloqueo de pantalla.'],
+['Vigencia','Esta política rige desde el 27 de diciembre de 2026. Tus datos se conservan en tu dispositivo hasta que los borres. Si cambia algo importante, te avisaremos dentro de Factus.']],
+delB:'BORRAR TODOS MIS DATOS',delQ:'¿Seguro? Se borra todo lo guardado en este dispositivo y no se puede recuperar.',delY:'SÍ, BORRAR TODO',delN:'NO, VOLVER',delOk:'Listo, borré tus datos.',
+inT:'Pon Factus en tu pantalla de inicio',inS:'Tu iPhone puede borrar lo que guardas si pasas unos 7 días sin abrir esta página. Pasa en Safari y también en Chrome. Con el ícono en tu pantalla de inicio, ese riesgo baja mucho.',inB:'VER CÓMO HACERLO',inX:'Ahora no',
+inL:['Toca Compartir (el cuadrado con la flecha hacia arriba). Si no lo ves, toca primero ⋯.','Escoge “Agregar a pantalla de inicio”.','Deja activado “Abrir como app web”, si aparece, y toca Agregar.','Desde ahora abre Factus con ese ícono.'],
+inL0:'Primero guarda tu copia. El ícono empieza vacío, así que la necesitas para pasar tus datos.',inL9:'Al abrir el ícono por primera vez, toca “Ya tengo una copia” y escoge el archivo.',inC:'GUARDAR MI COPIA',
+anT:'Instala Factus en tu celular',anS:'Queda como una app y tus datos se conservan mejor.',anB:'INSTALAR',
+wvT:'Abre Factus en tu navegador',wvS:'Estás dentro de otra app y aquí se pueden perder tus datos. Toca el menú (⋯) y escoge “Abrir en el navegador”.',
+stN0:'¿Ya usabas Factus en Safari o Chrome? Este ícono empieza vacío. Toca “Ya tengo una copia” para traer tus datos.',
+rbT:'Guarda una copia',rbS:n=>n==null?'Todavía no tienes una copia de tus datos. Toma unos segundos.':`Tu última copia es de hace ${n} días.`,rbX:'Recordármelo después',
+hkL:['En Oura u otro reloj, activa primero la conexión con la app Salud en sus ajustes.','Abre la app Atajos del iPhone y toca +.','Agrega “Buscar muestras de salud”. Escoge Pasos, fecha de inicio “es hoy” y agrupar por Día.','Agrega “Calcular estadísticas” y escoge Suma.','Agrega “Copiar al portapapeles”.','Guárdalo como “Pasos Factus”. Cada noche tócalo, abre Factus y toca “Pegar pasos”.'],hkN:'En Android todavía no hay una forma de conectarlo desde una página web: escribe tus pasos a mano.',stV:'PEGAR PASOS'
+});
+Object.assign(T.en,{
+accept:'I have read and accept the terms and the data policy. I authorize Factus to use my health data (weight, measurements, conditions, meals and workouts) on this device to work out my plan.',
+polL:'Data policy',polT:'DATA POLICY',polN:'We updated the data policy. It now explains in more detail where each piece of data goes.',polV:'READ',polOk:'READ AND ACCEPTED',
+aiC:'I am 18 or older and authorize sending the photo and description of this and my next meals to Puter and Gemini, outside Colombia, only to estimate what I ate. I can stop using it at any time.',
+polB:[
+['The key point','Your data stays on your device. Factus has no accounts or database, and its creator cannot see your weight, meals or photos. Something leaves your device only in the cases explained here.'],
+['Who is responsible','The creator of Factus, in Bogotá, Colombia. The name and contact email are in the Terms and conditions. This policy follows Colombia’s Law 1581 of 2012 and Decree 1377 of 2013.'],
+['What data Factus uses','Sex, age, weight, height, measurements, body fat, health conditions you select, pregnancy, relationship with food, meals, workouts, steps, meal photos and progress photos.','Several are sensitive because they are about your health. You do not have to give them, but without some of them Factus cannot work out your plan safely.'],
+['What it is for','To work out your calories, your routine and your progress, and to warn you when a plan is not safe for you. It is not sold, not used for ads and not shared with anyone for other purposes.'],
+['When something leaves your device',
+ 'AI with your account: if you connect Gemini, your meal photo and what you type go to Puter and Google (Gemini).',
+ 'Your own Gemini key: they go directly to Google, which on free use may use them to improve its products.',
+ 'Another AI: if you send the photo to ChatGPT, Claude or another app, that app’s rules apply.',
+ 'Barcodes and brands: the search goes to Open Food Facts.',
+ 'Visits: GoatCounter counts visits without cookies (page, country, referring site, browser and screen size).',
+ 'Running the page: GitHub, which hosts it, and Google Fonts, which serves the lettering, receive technical data such as your IP address.',
+ 'Your copy: the file you save or share contains your data. Send it only somewhere you trust.'],
+['Other countries','Puter, Google, GitHub, GoatCounter and Open Food Facts may process that data outside Colombia and have their own policies. By authorizing the AI you authorize that transfer.'],
+['Progress photos','They are never sent to the AI or any service. They leave your device only if you include them in your copy.'],
+['Minors','Factus is for people 18 and older. If you are younger, do not use it to make a plan.'],
+['Your rights','You can access, update, correct and delete your data, withdraw your permission and ask for proof of it. You do almost all of it yourself in the app: change your data, disconnect the AI or delete everything with the button below.','Anything you already sent to another service must be deleted through that service.','For questions or complaints use the email in the Terms and conditions. Questions are answered within 10 business days and complaints within 15. You can also go to Colombia’s Superintendence of Industry and Commerce.'],
+['Security','The page uses a secure connection (HTTPS). Anyone who can open your phone or browser can also see your data, so use a screen lock.'],
+['Validity','This policy applies from December 27, 2026. Your data stays on your device until you delete it. If something important changes, we will tell you inside Factus.']],
+delB:'DELETE ALL MY DATA',delQ:'Are you sure? Everything saved on this device is deleted and cannot be recovered.',delY:'YES, DELETE ALL',delN:'NO, GO BACK',delOk:'Done, your data was deleted.',
+inT:'Put Factus on your Home Screen',inS:'Your iPhone may delete what you save if you go about 7 days without opening this page. It happens in Safari and in Chrome too. With the icon on your Home Screen that risk drops a lot.',inB:'SHOW ME HOW',inX:'Not now',
+inL:['Tap Share (the square with the arrow pointing up). If you do not see it, tap ⋯ first.','Choose “Add to Home Screen”.','Leave “Open as Web App” on, if it appears, and tap Add.','From now on open Factus with that icon.'],
+inL0:'First save your copy. The icon starts empty, so you need it to move your data.',inL9:'The first time you open the icon, tap “I already have a copy” and choose the file.',inC:'SAVE MY COPY',
+anT:'Install Factus on your phone',anS:'It works like an app and your data is kept more reliably.',anB:'INSTALL',
+wvT:'Open Factus in your browser',wvS:'You are inside another app and your data can be lost here. Tap the menu (⋯) and choose “Open in browser”.',
+stN0:'Did you already use Factus in Safari or Chrome? This icon starts empty. Tap “I already have a copy” to bring your data.',
+rbT:'Save a copy',rbS:n=>n==null?'You do not have a copy of your data yet. It takes a few seconds.':`Your last copy is ${n} days old.`,rbX:'Remind me later',
+hkL:['On Oura or another watch, first turn on the Health app connection in its settings.','Open the Shortcuts app on your iPhone and tap +.','Add “Find Health Samples”. Choose Steps, start date “is today” and group by Day.','Add “Calculate Statistics” and choose Sum.','Add “Copy to Clipboard”.','Save it as “Factus Steps”. Each night tap it, open Factus and tap “Paste steps”.'],hkN:'On Android there is no way to connect from a web page yet: type your steps.',stV:'PASTE STEPS'
+});
+for(const[l,a]of[['es',['si usas la IA para leer tu plato, la foto y la descripción de esa comida van a la empresa de esa IA','si conectas la IA, la foto y la descripción de esa comida van a Puter y a Gemini, o a la IA que escojas']],['en',['if you use the AI to read your plate, the photo and description of that meal go to that AI company','if you connect the AI, the photo and description of that meal go to Puter and Gemini, or to the AI you choose']]])T[l].termsB=T[l].termsB.map(x=>x.replace(a[0],a[1]));
+
+const UA=navigator.userAgent,iosD=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),stand=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,inApp=/FBAN|FBAV|Instagram|TikTok|musical_ly|BytedanceWebview|Line\/|LinkedInApp|; wv\)/i.test(UA);
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(['home','result'].includes(S.step))rerender()});addEventListener('appinstalled',()=>{bip=null});
+const persist=()=>{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}};
+const daysA=d=>d?dayN(today())-dayN(d):null;
+const instC=()=>{if(stand())return S.saved.p||!iosD?'':`<p class="note">${t('stN0')}</p>`;
+  if(inApp)return`<div class="card inst"><b>⚠️ ${t('wvT')}</b><p>${t('wvS')}</p></div>`;
+  if(S.saved.inX&&daysA(S.saved.inX)<(iosD?3:14))return'';
+  if(iosD)return`<div class="card inst"><b>📲 ${t('inT')}</b><p>${t('inS')}</p><button type="button" class="btn" id="inGo">${t('inB')}</button><button type="button" class="link" id="inNo">${t('inX')}</button></div>`;
+  if(bip)return`<div class="card inst"><b>📲 ${t('anT')}</b><p>${t('anS')}</p><button type="button" class="btn" id="anGo">${t('anB')}</button><button type="button" class="link" id="inNo">${t('inX')}</button></div>`;return''};
+const remC=()=>{const s=S.saved;if(!s.p||(s.rbX&&daysA(s.rbX)<3))return'';const n=daysA(s.bkD),K=[...Object.values(s.log||{}).flatMap(L=>L.map(x=>x.d)),...Object.keys(s.steps||{}),...wlog().map(x=>x.d)].sort(),age=K.length?daysA(K[0]):0;if(n==null?age<3:n<7)return'';
+  return`<div class="card inst"><b>💾 ${t('rbT')}</b><p>${t('rbS')(n)}</p><button type="button" class="btn sec" id="bkQ">${t('inC')}</button><button type="button" class="link" id="rbNo">${t('rbX')}</button></div>`};
+const polC=()=>S.saved.p&&S.saved.pol!==POLV?`<div class="card inst"><b>🔒 ${t('polL')}</b><p>${t('polN')}</p><button type="button" class="btn sec" data-go="policy">${t('polV')}</button></div>`:'';
+{const o=V.home;V.home=function(){return o.call(V)+instC()}}
+{const o=V.result;V.result=function(){const h=o.call(V),i=h.indexOf('</h2>');return i<0?h:h.slice(0,i+5)+polC()+(instC()||remC())+h.slice(i+5)}}
+{const o=V.terms;V.terms=function(){return o.call(V).replace('<label class="chk">',()=>`<button type="button" class="btn sec" data-go="policy">🔒 ${t('polL')}</button><label class="chk">`)}}
+V.policy=()=>`<h2>${t('polT')}</h2>${t('polB').map(([h,...P])=>`<div class="card"><b style="font-size:18px">${esc(h)}</b>${P.length>3?`<ul class="pol">${P.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:P.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`).join('')}
+  ${S.saved.p&&S.saved.pol!==POLV?`<button type="button" class="btn" id="polOk">${t('polOk')}</button>`:''}<button type="button" class="btn sec" data-go="${S.polB||'home'}">${t('back')}</button><button type="button" class="link" id="delA">${t('delB')}</button>`;
+{const o=aiBody;aiBody=function(){let h=o();if(h.includes('id="puGo"'))h=h.replace('<button type="button" class="btn" id="puGo"',()=>`<label class="chk"><input type="checkbox" id="aiCk" ${S.aiCk?'checked':''}><span>${t('aiC')}</span></label><button type="button" class="link" data-go="policy">${t('polL')}</button><button type="button" class="btn" id="puGo"${S.aiCk?'':' disabled'}`);return h}}
+{const o=phCard;phCard=function(){return o().replace('<button type="button" class="link" id="stC">',()=>`<button type="button" class="btn sec" id="stV">📋 ${t('stV')}</button><button type="button" class="link" id="stC">`)}}
+const instS=()=>{const has=!!S.saved.p,L=[...(has?[t('inL0')]:[]),...t('inL'),...(has?[t('inL9')]:[])];openS(`<h3>${t('inT')}</h3><ol class="hkl">${L.map(x=>`<li>${x}</li>`).join('')}</ol>${has?`<button type="button" class="btn" id="bkQ">${t('inC')}</button>`:''}<button type="button" class="btn sec" data-close>${t('got')}</button>`,false)};
+document.addEventListener('change',e=>{if(e.target.id==='aiCk'){S.aiCk=e.target.checked;const b=document.getElementById('puGo');if(b)b.disabled=!S.aiCk}});
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!el)return;if(el.dataset.go==='policy'&&S.step!=='policy')S.polB=S.step;if(el.id==='termsGo'){S.saved.pol=POLV;S.saved.polD=today();saveLS()}if(el.id==='puGo'){S.saved.aiOk=today();saveLS()}},true);
+document.addEventListener('click',async e=>{const el=e.target.closest('button');if(!el)return;
+  if(el.id==='polOk'){S.saved.pol=POLV;S.saved.polD=today();saveLS();go('result');return}
+  if(el.id==='inGo'){instS();return}
+  if(el.id==='inNo'){S.saved.inX=today();saveLS();rerender();return}
+  if(el.id==='rbNo'){S.saved.rbX=today();saveLS();rerender();return}
+  if(el.id==='anGo'&&bip){const b=bip;bip=null;b.prompt();try{await b.userChoice}catch(x){}rerender();return}
+  if(el.id==='bkQ'){closeS();go('backup');return}
+  if(el.id==='stV'){let x='';try{x=await navigator.clipboard.readText()}catch(z){}if(x&&setSteps(x))rerender();else toast(t('stB'));return}
+  if(el.id==='delA'){openS(`<h3>${t('delB')}</h3><p>${t('delQ')}</p><button type="button" class="btn sec" id="delY">${t('delY')}</button><button type="button" class="btn" data-close>${t('delN')}</button>`,false);return}
+  if(el.id==='delY'){try{window.puter&&puter.auth.signOut()}catch(x){}puSet(false);await PH.wipe();closeS();S.saved={coach:S.saved.coach,lang:S.saved.lang,units:S.saved.units,p:null};saveLS();try{localStorage.removeItem(GK)}catch(x){}S.d={};S.ma=null;toast(t('delOk'));go('home');return}
+});
+setTimeout(()=>{if(S.saved.p)persist()},1500);
+
 function render(){
   document.documentElement.lang=S.saved.lang;
   app.innerHTML=V[S.step]();
   for(const b of document.querySelectorAll('#unitTg button'))b.classList.toggle('on',b.dataset.u===S.saved.units);
   for(const b of document.querySelectorAll('#langTg button'))b.classList.toggle('on',b.dataset.l===S.saved.lang);
-  document.getElementById('foot').innerHTML=`${t('by')}<br>${t('guide')}<br><button type="button" data-go="terms">${t('terms')}</button>`;
+  document.getElementById('foot').innerHTML=`${t('by')}<br>${t('guide')}<br><button type="button" data-go="terms">${t('terms')}</button><button type="button" data-go="policy">${t('polL')}</button>`;
   afterRender();mount3();
 }
 const go=s=>{S.err='';S.step=s;render();window.scrollTo(0,0)};
