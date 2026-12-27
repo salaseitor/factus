@@ -1543,8 +1543,9 @@ function handOf(i){const f=fd(i);if(!f||f[9]||NOH.test(f[0])||f[2]<1)return null
 const OFFN=p=>{const n=p.nutriments||{},k=n['energy-kcal_100g']??(n.energy_100g?n.energy_100g/4.184:null);if(k==null)return null;const nm=[(p.product_name_es||p.product_name||'').trim(),(Array.isArray(p.brands)?p.brands[0]:(p.brands||'').split(',')[0]).trim()].filter(Boolean).join(' · ').slice(0,70);if(!nm)return null;
   const g=parseFloat(p.serving_quantity)||0,q=g>4&&g<900?g:100;return[nm,nm,Math.round(k),+(n.proteins_100g||0),+(n.carbohydrates_100g||0),+(n.fat_100g||0),q===100&&!g?'100 g':'1 porción del empaque',q===100&&!g?'100 g':'1 package serving',q,'o']};
 const OF='https://world.openfoodfacts.org',OFQ='fields=code,product_name,product_name_es,brands,nutriments,serving_quantity';
-async function byCode(c){const r=await fetch(`${OF}/api/v2/product/${c}.json?${OFQ}`);if(r.status===404)return null;const j=await r.json();return j&&j.product?OFFN(j.product):null}
-async function byName(q){const r=await fetch(`${OF}/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=20&sort_by=unique_scans_n&${OFQ}`);const j=await r.json();const s=new Set();return(j.products||[]).map(OFFN).filter(x=>x&&!s.has(x[0]+x[2])&&s.add(x[0]+x[2])).slice(0,12)}
+async function byCode(c){const j=await offJ(`${OF}/api/v2/product/${c}.json?${OFQ}`);return j&&j.product?OFFN(j.product):null}
+async function offJ(u){for(let i=0;;i++){try{const r=await fetch(u);if(r.status===404)return{};return await r.json()}catch(e){if(i>=2)throw e;await new Promise(z=>setTimeout(z,1200*(i+1)))}}}
+async function byName(q){const j=await offJ(`${OF}/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=20&sort_by=unique_scans_n&${OFQ}`);const s=new Set();return(j.products||[]).map(OFFN).filter(x=>x&&!s.has(x[0]+x[2])&&s.add(x[0]+x[2])).slice(0,12)}
 function addMy(f){const M=S.saved.my=S.saved.my||[];let i=M.findIndex(x=>x[0]===f[0]&&x[2]===f[2]);if(i<0){M.push(f);i=M.length-1}saveLS();return MY+i}
 let cam=null;function stopCam(){if(cam){cam.stop=true;for(const x of cam.s.getTracks())x.stop();cam=null}}
 async function scanS(){
