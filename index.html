@@ -511,7 +511,7 @@ data(){
   <div class="tg" style="align-self:flex-start">${[2,3,4,5,6].map(n=>`<button type="button" class="${d.days===n?'on':''}" data-set="days" data-v="${n}" style="min-width:48px;min-height:44px;font-size:16px">${n}</button>`).join('')}</div>
   <label>${t('level')}</label>${opts('level',t('levels'),d.level)}
   <label><span>${t('goal')}</span></label>${opts('goal',t('goals'),d.goal)}
-  ${d.recNo?say(t('recNo'),1):d.goal===2?say(esc(t('recN'))):''}
+  ${d.goal===2?say(esc(t('recN')))+(d.level>0?say(esc(t('recLv')[d.level]),1):''):''}
   ${d.goal===0?`<label>${t('rate')}</label>${opts('rate',t('rates'),d.rate)}`:''}
   ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
   <button class="btn" id="dataGo">${t('cont')}</button>
@@ -536,12 +536,12 @@ result(){
   const p=S.saved.p;if(!p)return V.home();
   const r=calc(p),lose=p.goal===0,tot=r.P*4+r.C*4+r.F*9;
   const bars=[[t('P')+ib('P'),r.P,'#FFD21F',4],[t('C')+ib('C'),r.C,'#F5F3EE',4],[t('F')+ib('F'),r.F,'#FF7A1A',9]];
-  const notes=(r.miss?[`<p class="note">${esc(t('missP')('−'+r.miss))}</p>`]:[]).join('')+(p.goal===2?[`<p class="note">${esc(t('recN'))}</p>`]:[]).join('')+['cap','floor','carb','cond','done'].filter(k=>r.fl[k]).map(k=>`<p class="note">${esc(t(k+'N'))}</p>`).join('');
+  const notes=(r.miss?[`<p class="note">${esc(t('missP')('−'+r.miss))}</p>`]:[]).join('')+(p.goal===2?[t('recN')].concat(p.level>0?[t('recLv')[p.level]]:[]).map(x=>`<p class="note">${esc(x)}</p>`):[]).join('')+['cap','floor','carb','cond','done'].filter(k=>r.fl[k]).map(k=>`<p class="note">${esc(t(k+'N'))}</p>`).join('');
   const wkAbs=Math.abs(wU(r.wk));
   const tiles=lose?
    `<div class="tile"><p class="big">−${fmt(wkAbs,2)} ${wL().toUpperCase()}</p><p>${t('weekL')}</p></div>
     <div class="tile"><p class="big">${r.fl.done?'✓':r.weeks>26?`~${fmt(Math.ceil(r.weeks/4.35))} ${t('months')}`:`~${fmt(Math.ceil(r.weeks))} ${t('weeks')}`}</p><p>${r.fl.done?'':`−${fmt(wU(r.lose),1)} ${wL()} ${t('toGoal')} (${t('approx')})`}</p></div>`
-   :p.goal===2?`<div class="tile"><p class="big">↓ ${t('recT1')}</p><p>${t('recT1s')}</p></div><div class="tile"><p class="big">↑ ${t('recT2')}</p><p>${t('recT2s')}</p></div>`
+   :p.goal===2?`<div class="tile"><p class="big">↓ ${t('recT1')}</p><p>${t('recT1s')}</p></div><div class="tile"><p class="big">↑ ${t('recT2')}</p><p>${t('recT2s')[p.level]}</p></div>`
    :`<div class="tile"><p class="big">+${fmt(wU(r.month),2)} ${wL().toUpperCase()}</p><p>${t('mGain')} (${t('approx')})</p></div>
     <div class="tile"><p class="big">${r.share}</p><p>${esc(t('muscleOf')(r.share))}</p></div>`;
   if(S.saved.calm)return `${navT('p')}<h2>${t('resT')}</h2>${calmB()}${say(esc(t('calmD')))}${plate()}${notes&&r.fl.cond?`<p class="note">${esc(t('condN'))}</p>`:''}<p class="hint" style="text-align:center">${t('calmHelp')}</p><button class="btn" data-go="meals">${t('goMeals')}</button><button class="btn sec" data-go="backup">${t('bk')}</button><button class="btn sec" data-go="terms">${t('redo')}</button>`;
@@ -1387,13 +1387,13 @@ document.addEventListener('click',e=>{
 
 Object.assign(T.es,{
 // objetivo y grasa
-goals:[['Bajar grasa','Perder grasa cuidando el músculo'],['Aumentar masa muscular','Ganar músculo con la menor grasa posible'],['Recomposición (solo principiantes)','Bajar grasa y ganar músculo a la vez, más despacio']],
-recNo:'La recomposición funciona sobre todo cuando estás empezando. Con experiencia el cuerpo ya se adaptó, y rinde más enfocarte primero en una meta y luego en la otra.',
+goals:[['Bajar grasa','Perder grasa cuidando el músculo'],['Aumentar masa muscular','Ganar músculo con la menor grasa posible'],['Recomposición','Bajar grasa y ganar músculo a la vez, más despacio']],
+recLv:['','Con tu experiencia también se puede, pero es más lento que al empezar. Dale varios meses, no falles con la proteína y busca subir pesos o repeticiones poco a poco.','Con más de 2 años entrenando es más difícil y el cambio es lento. Dale varios meses y cuida mucho la proteína, el sueño y el entrenamiento. Si quieres avanzar más rápido, escoge una sola meta: bajar grasa o ganar músculo.'],
 fatS:'Escoge el camino más fácil para ti. No tiene que ser exacto: tu progreso es lo que más importa.',
 tabTape:'Con cinta',tabPic:'Con imágenes',tabNo:'No sé',picH:'¿Cuál cuerpo se parece más al tuyo hoy? Mira sobre todo el abdomen y la cintura. Es una guía, no un juicio.',
 fatC:{m:['Abdomen muy marcado','Abdomen algo marcado','Plano, sin marcar','Cintura un poco más ancha','Barriga visible','Barriga grande'],f:['Abdomen marcado','Abdomen firme','Cintura definida','Curvas más suaves','Cintura más ancha','Abdomen y cadera amplios']},
 recN:'Recomposición: comes un poco menos de lo que gastas y mucha proteína. El peso casi no se mueve, así que mide tu avance con la cintura, las fotos y la fuerza.',
-recT1:'Cintura',recT1s:'debería bajar poco a poco',recT2:'Fuerza',recT2s:'debería subir cada semana',
+recT1:'Cintura',recT1s:'debería bajar poco a poco',recT2:'Fuerza',recT2s:['debería subir cada semana','debería subir poco a poco','debería subir despacio, mes a mes'],
 fRec:'Aquí la báscula engaña: pierdes grasa y ganas músculo, y el peso se queda parecido. ¡Tómate fotos cada mes y vas a ver la diferencia!',
 // plato
 plT:'En tu plato, cada día',plP:'palmas de proteína',plC:'puñados de carbohidratos',plV:'puños de verduras',plF:'pulgares de grasas',plus:'o más',plH:'¿No quieres pesar comida? Usa tu mano. Repártelo entre todas tus comidas.',
@@ -1440,13 +1440,13 @@ phCmp:'Antes y ahora',phBe:'Antes',phAf:'Ahora',phDel:'Borrar fotos de este día
 phNote:''
 });
 Object.assign(T.en,{
-goals:[['Lose fat','Lose fat while keeping muscle'],['Build muscle','Gain muscle with as little fat as possible'],['Recomposition (beginners only)','Lose fat and build muscle at once, more slowly']],
-recNo:'Recomposition works mostly when you are starting out. With experience your body has adapted, and it pays off more to focus on one goal first and then the other.',
+goals:[['Lose fat','Lose fat while keeping muscle'],['Build muscle','Gain muscle with as little fat as possible'],['Recomposition','Lose fat and build muscle at once, more slowly']],
+recLv:['','You can do it with your experience too, but it is slower than when you were starting. Give it several months, stay on top of your protein and slowly add weight or reps.','With over 2 years of training it is harder and change is slow. Give it several months and take great care of your protein, sleep and training. If you want faster progress, pick a single goal: lose fat or build muscle.'],
 fatS:'Pick whichever way is easiest for you. It does not need to be exact: your progress matters most.',
 tabTape:'With tape',tabPic:'With pictures',tabNo:'Not sure',picH:'Which body looks most like yours today? Look mostly at the belly and waist. It is a guide, not a judgment.',
 fatC:{m:['Very defined abs','Somewhat defined abs','Flat, not defined','Slightly wider waist','Visible belly','Large belly'],f:['Defined abs','Firm belly','Defined waist','Softer curves','Wider waist','Fuller belly and hips']},
 recN:'Recomposition: you eat slightly less than you burn and plenty of protein. Your weight barely moves, so track your waist, photos and strength.',
-recT1:'Waist',recT1s:'should slowly go down',recT2:'Strength',recT2s:'should go up every week',
+recT1:'Waist',recT1s:'should slowly go down',recT2:'Strength',recT2s:['should go up every week','should go up little by little','should go up slowly, month by month'],
 fRec:'The scale is misleading here: you lose fat and gain muscle, and your weight stays similar. Take photos every month and you will see it!',
 plT:'On your plate, every day',plP:'palms of protein',plC:'cupped hands of carbs',plV:'fists of vegetables',plF:'thumbs of fat',plus:'or more',plH:'Do not want to weigh food? Use your hand. Spread it across your meals.',
 calm:'Calm mode',calmOn:'On: no calories or grams',calmOff:'See my plan without numbers',
@@ -1505,7 +1505,7 @@ function info(k){
   F:[e?'Grasas':'Fat',e?'Tu cuerpo las necesita para las hormonas y para absorber vitaminas. Tienen mucha energía en poca cantidad, por eso la porción es pequeña. Las mejores: aguacate, aceite de oliva, nueces y pescado.':'Your body needs it for hormones and to absorb vitamins. It packs a lot of energy in a small amount, so portions are small. Best sources: avocado, olive oil, nuts and fish.'],
   hand:[e?'Medir con la mano':'Measuring with your hand',e?'Tu mano va contigo a todas partes y es proporcional a tu cuerpo. La palma es para carnes y huevos, el puñado para arroz, papa o pasta, el puño para verduras y el pulgar para aceite, aguacate o nueces. No es exacto, pero sirve muchísimo.':'Your hand goes everywhere with you and is proportional to your body. Palm for meat and eggs, cupped hand for rice, potato or pasta, fist for vegetables, and thumb for oil, avocado or nuts. Not exact, but very useful.'],
   rir:[e?'Repeticiones en reserva':'Reps in reserve',e?'Son las que todavía podrías hacer con buena técnica cuando paras. Si terminas en 10 y sentías que podías hacer 12, dejaste 2 en reserva. Así entrenas fuerte sin lastimarte.':'The ones you could still do with good form when you stop. If you end at 10 and felt you could do 12, you left 2 in reserve. That way you train hard without getting hurt.'],
-  rec:[e?'Recomposición corporal':'Body recomposition',e?'Es perder grasa y ganar músculo al mismo tiempo. Se logra sobre todo cuando estás empezando, porque tus músculos responden muy rápido al ejercicio nuevo. Es más lento que ir por una sola meta y el peso casi no cambia. Necesitas entrenar pesas, comer suficiente proteína y dormir bien.':'It is losing fat and gaining muscle at the same time. It works mostly when you are starting, because your muscles respond fast to new training. It is slower than going for one goal and your weight barely changes. You need to lift, eat enough protein and sleep well.'],
+  rec:[e?'Recomposición corporal':'Body recomposition',e?'Es perder grasa y ganar músculo al mismo tiempo. Se puede en cualquier nivel, pero es más fácil cuando estás empezando, porque tus músculos responden muy rápido al ejercicio nuevo. Con más experiencia toma más tiempo. Es más lento que ir por una sola meta y el peso casi no cambia. Necesitas entrenar pesas, comer suficiente proteína y dormir bien.':'It is losing fat and gaining muscle at the same time. It is possible at any level, but easier when you are starting, because your muscles respond fast to new training. With more experience it takes longer. It is slower than going for one goal and your weight barely changes. You need to lift, eat enough protein and sleep well.'],
   kadj:[e?'Ajuste por tu progreso':'Progress adjustment',e?'Lo sumamos o restamos porque tu peso real iba más rápido o más lento que el plan. Las fórmulas son un punto de partida: tu cuerpo tiene la última palabra.':'We added or removed it because your real weight moved faster or slower than planned. Formulas are a starting point: your body has the last word.'],
   };
   const x=I[k];if(!x)return;openS(`<h3>${x[0]}</h3><p>${x[1]}</p><button type="button" class="btn" data-close>${t('got')}</button>`);
@@ -2120,7 +2120,6 @@ document.addEventListener('click',e=>{
   if(el.dataset.set){keep();const k=el.dataset.set,v=+el.dataset.v;
     if(k==='sexI'){d.sex=v===0?'m':'f';if(d.sex==='m')d.preg=0;d.sil=undefined}
     else if(k==='place'||k==='min'){S.saved.rt=S.saved.rt||{};S.saved.rt[k]=v;if(k==='place'){S.saved.rt.swap={};S.saved.rt.pick={};S.saved.rt.ns={}};saveLS()}
-    else if(k==='goal'&&v===2&&d.level!=null&&d.level!==0){d.recNo=1}else if(k==='goal'){d.goal=v;d.recNo=0}else if(k==='level'){d.level=v;if(d.goal===2&&v!==0){d.goal=undefined;d.recNo=1}else d.recNo=0}
     else if(k==='preg')d.preg=v===0?1:0;else if(k==='eatD')d.eatD=v===0?1:0;else d[k]=v;
     rerender();return}
   if(el.id==='acc'){d.acc=el.checked;document.getElementById('termsGo').disabled=!el.checked;return}
