@@ -329,6 +329,7 @@ const opts=(name,list,val,cls='')=>`<div class="pick ${cls}">${list.map((o,i)=>`
 
 const SILV={m:[10,15,20,25,30,35],f:[18,22,26,30,35,40]};
 
+const leanAdv=p=>p.goal===2&&p.level===2&&p.bf<=(p.sex==='m'?.15:.22);
 function calc(p){
   const m=p.sex==='m'?1:0,hM=p.h/100,bmi=p.w/(hM*hM);
   let bf=p.bf;
@@ -347,7 +348,7 @@ function calc(p){
     if(p.kadj){kcal+=p.kadj;if(kcal<maint-cap){kcal=maint-cap;fl.cap=1}if(kcal<floor){kcal=Math.min(maint,floor);fl.floor=1}}
     P=bmi>=30?p.h:2.2*p.w;fatPct=0.2;
   }else if(p.goal===2){
-    const floor=m?1500:1200;kcal=maint*(p.cond?0.95:0.9)+(p.kadj||0);const lo=maint*(p.cond?0.8:0.7);if(kcal<lo){kcal=lo;fl.cap=1}if(kcal<floor){kcal=Math.min(maint,floor);fl.floor=1}
+    const floor=m?1500:1200;kcal=maint*(leanAdv(p)?1:p.cond?0.95:0.9)+(p.kadj||0);const lo=maint*(p.cond?0.8:0.7);if(kcal<lo){kcal=lo;fl.cap=1}if(kcal<floor){kcal=Math.min(maint,floor);fl.floor=1}
     P=bmi>=30?p.h:2.2*p.w;fatPct=0.25;if(p.cond)fl.cond=1;
   }else{
     const rm=[0.0125,0.0075,0.005][p.level];
@@ -511,7 +512,7 @@ data(){
   <div class="tg" style="align-self:flex-start">${[2,3,4,5,6].map(n=>`<button type="button" class="${d.days===n?'on':''}" data-set="days" data-v="${n}" style="min-width:48px;min-height:44px;font-size:16px">${n}</button>`).join('')}</div>
   <label>${t('level')}</label>${opts('level',t('levels'),d.level)}
   <label><span>${t('goal')}</span></label>${opts('goal',t('goals'),d.goal)}
-  ${d.goal===2?say(esc(t('recN')))+(d.level>0?say(esc(t('recLv')[d.level]),1):''):''}
+  ${d.goal===2?say(esc(t(d.level===2?'recNa':'recN')))+(d.level>0?say(esc(t('recLv')[d.level]),1):''):''}
   ${d.goal===0?`<label>${t('rate')}</label>${opts('rate',t('rates'),d.rate)}`:''}
   ${S.err?`<p class="err">${esc(S.err)}</p>`:''}
   <button class="btn" id="dataGo">${t('cont')}</button>
@@ -536,7 +537,7 @@ result(){
   const p=S.saved.p;if(!p)return V.home();
   const r=calc(p),lose=p.goal===0,tot=r.P*4+r.C*4+r.F*9;
   const bars=[[t('P')+ib('P'),r.P,'#FFD21F',4],[t('C')+ib('C'),r.C,'#F5F3EE',4],[t('F')+ib('F'),r.F,'#FF7A1A',9]];
-  const notes=(r.miss?[`<p class="note">${esc(t('missP')('−'+r.miss))}</p>`]:[]).join('')+(p.goal===2?[t('recN')].concat(p.level>0?[t('recLv')[p.level]]:[],p.level===2&&p.bf<=(p.sex==='m'?.15:.22)?[t('recLean')]:[]).map(x=>`<p class="note">${esc(x)}</p>`):[]).join('')+['cap','floor','carb','cond','done'].filter(k=>r.fl[k]).map(k=>`<p class="note">${esc(t(k+'N'))}</p>`).join('');
+  const notes=(r.miss?[`<p class="note">${esc(t('missP')('−'+r.miss))}</p>`]:[]).join('')+(p.goal===2?[t(leanAdv(p)?'recNm':'recN')].concat(p.level>0?[t('recLv')[p.level]]:[],leanAdv(p)?[t('recLean')]:[]).map(x=>`<p class="note">${esc(x)}</p>`):[]).join('')+['cap','floor','carb','cond','done'].filter(k=>r.fl[k]).map(k=>`<p class="note">${esc(t(k+'N'))}</p>`).join('');
   const wkAbs=Math.abs(wU(r.wk));
   const tiles=lose?
    `<div class="tile"><p class="big">−${fmt(wkAbs,2)} ${wL().toUpperCase()}</p><p>${t('weekL')}</p></div>
@@ -1393,6 +1394,8 @@ recLean:'Ya tienes poca grasa y mucha experiencia. Puedes seguir con recomposici
 fatS:'Escoge el camino más fácil para ti. No tiene que ser exacto: tu progreso es lo que más importa.',
 tabTape:'Con cinta',tabPic:'Con imágenes',tabNo:'No sé',picH:'¿Cuál cuerpo se parece más al tuyo hoy? Mira sobre todo el abdomen y la cintura. Es una guía, no un juicio.',
 fatC:{m:['Abdomen muy marcado','Abdomen algo marcado','Plano, sin marcar','Cintura un poco más ancha','Barriga visible','Barriga grande'],f:['Abdomen marcado','Abdomen firme','Cintura definida','Curvas más suaves','Cintura más ancha','Abdomen y cadera amplios']},
+recNm:'Recomposición: como ya tienes poca grasa, comes más o menos lo mismo que gastas y mucha proteína. El peso casi no se mueve, así que mide tu avance con la cintura, las fotos y la fuerza.',
+recNa:'Recomposición: comes lo mismo o un poco menos de lo que gastas, según tu grasa, y mucha proteína. El peso casi no se mueve, así que mide tu avance con la cintura, las fotos y la fuerza.',
 recN:'Recomposición: comes un poco menos de lo que gastas y mucha proteína. El peso casi no se mueve, así que mide tu avance con la cintura, las fotos y la fuerza.',
 recT1:'Cintura',recT1s:'debería bajar poco a poco',recT2:'Fuerza',recT2s:['debería subir cada semana','debería subir poco a poco','debería subir despacio, mes a mes'],
 fRec:'Aquí la báscula engaña: pierdes grasa y ganas músculo, y el peso se queda parecido. ¡Tómate fotos cada mes y vas a ver la diferencia!',
@@ -1447,6 +1450,8 @@ recLean:'You already have low body fat and a lot of experience. You can stay wit
 fatS:'Pick whichever way is easiest for you. It does not need to be exact: your progress matters most.',
 tabTape:'With tape',tabPic:'With pictures',tabNo:'Not sure',picH:'Which body looks most like yours today? Look mostly at the belly and waist. It is a guide, not a judgment.',
 fatC:{m:['Very defined abs','Somewhat defined abs','Flat, not defined','Slightly wider waist','Visible belly','Large belly'],f:['Defined abs','Firm belly','Defined waist','Softer curves','Wider waist','Fuller belly and hips']},
+recNm:'Recomposition: since you already have low body fat, you eat about what you burn and plenty of protein. Your weight barely moves, so track your waist, photos and strength.',
+recNa:'Recomposition: you eat the same as you burn or slightly less, depending on your body fat, and plenty of protein. Your weight barely moves, so track your waist, photos and strength.',
 recN:'Recomposition: you eat slightly less than you burn and plenty of protein. Your weight barely moves, so track your waist, photos and strength.',
 recT1:'Waist',recT1s:'should slowly go down',recT2:'Strength',recT2s:['should go up every week','should go up little by little','should go up slowly, month by month'],
 fRec:'The scale is misleading here: you lose fat and gain muscle, and your weight stays similar. Take photos every month and you will see it!',
