@@ -536,7 +536,7 @@ result(){
   const p=S.saved.p;if(!p)return V.home();
   const r=calc(p),lose=p.goal===0,tot=r.P*4+r.C*4+r.F*9;
   const bars=[[t('P')+ib('P'),r.P,'#FFD21F',4],[t('C')+ib('C'),r.C,'#F5F3EE',4],[t('F')+ib('F'),r.F,'#FF7A1A',9]];
-  const notes=(r.miss?[`<p class="note">${esc(t('missP')('−'+r.miss))}</p>`]:[]).join('')+(p.goal===2?[t('recN')].concat(p.level>0?[t('recLv')[p.level]]:[]).map(x=>`<p class="note">${esc(x)}</p>`):[]).join('')+['cap','floor','carb','cond','done'].filter(k=>r.fl[k]).map(k=>`<p class="note">${esc(t(k+'N'))}</p>`).join('');
+  const notes=(r.miss?[`<p class="note">${esc(t('missP')('−'+r.miss))}</p>`]:[]).join('')+(p.goal===2?[t('recN')].concat(p.level>0?[t('recLv')[p.level]]:[],p.level===2&&p.bf<=(p.sex==='m'?.15:.22)?[t('recLean')]:[]).map(x=>`<p class="note">${esc(x)}</p>`):[]).join('')+['cap','floor','carb','cond','done'].filter(k=>r.fl[k]).map(k=>`<p class="note">${esc(t(k+'N'))}</p>`).join('');
   const wkAbs=Math.abs(wU(r.wk));
   const tiles=lose?
    `<div class="tile"><p class="big">−${fmt(wkAbs,2)} ${wL().toUpperCase()}</p><p>${t('weekL')}</p></div>
@@ -1388,7 +1388,8 @@ document.addEventListener('click',e=>{
 Object.assign(T.es,{
 // objetivo y grasa
 goals:[['Bajar grasa','Perder grasa cuidando el músculo'],['Aumentar masa muscular','Ganar músculo con la menor grasa posible'],['Recomposición','Bajar grasa y ganar músculo a la vez, más despacio']],
-recLv:['','Con tu experiencia también se puede, pero es más lento que al empezar. Dale varios meses, no falles con la proteína y busca subir pesos o repeticiones poco a poco.','Con más de 2 años entrenando es más difícil y el cambio es lento. Dale varios meses y cuida mucho la proteína, el sueño y el entrenamiento. Si quieres avanzar más rápido, escoge una sola meta: bajar grasa o ganar músculo.'],
+recLv:['','Con tu experiencia también se puede, pero es más lento que al empezar. Dale varios meses, no falles con la proteína y busca subir pesos o repeticiones poco a poco.','Con más de 2 años entrenando es más difícil y el cambio es lento. Dale varios meses y cuida mucho la proteína, el sueño y el entrenamiento.'],
+recLean:'Ya tienes poca grasa y mucha experiencia. Puedes seguir con recomposición, pero avanzarías más rápido por etapas: primero volumen (ganar músculo) y después definición (bajar grasa).',
 fatS:'Escoge el camino más fácil para ti. No tiene que ser exacto: tu progreso es lo que más importa.',
 tabTape:'Con cinta',tabPic:'Con imágenes',tabNo:'No sé',picH:'¿Cuál cuerpo se parece más al tuyo hoy? Mira sobre todo el abdomen y la cintura. Es una guía, no un juicio.',
 fatC:{m:['Abdomen muy marcado','Abdomen algo marcado','Plano, sin marcar','Cintura un poco más ancha','Barriga visible','Barriga grande'],f:['Abdomen marcado','Abdomen firme','Cintura definida','Curvas más suaves','Cintura más ancha','Abdomen y cadera amplios']},
@@ -1441,7 +1442,8 @@ phNote:''
 });
 Object.assign(T.en,{
 goals:[['Lose fat','Lose fat while keeping muscle'],['Build muscle','Gain muscle with as little fat as possible'],['Recomposition','Lose fat and build muscle at once, more slowly']],
-recLv:['','You can do it with your experience too, but it is slower than when you were starting. Give it several months, stay on top of your protein and slowly add weight or reps.','With over 2 years of training it is harder and change is slow. Give it several months and take great care of your protein, sleep and training. If you want faster progress, pick a single goal: lose fat or build muscle.'],
+recLv:['','You can do it with your experience too, but it is slower than when you were starting. Give it several months, stay on top of your protein and slowly add weight or reps.','With over 2 years of training it is harder and change is slow. Give it several months and take great care of your protein, sleep and training.'],
+recLean:'You already have low body fat and a lot of experience. You can stay with recomposition, but you would progress faster in phases: first a bulk (build muscle), then a cut (lose fat).',
 fatS:'Pick whichever way is easiest for you. It does not need to be exact: your progress matters most.',
 tabTape:'With tape',tabPic:'With pictures',tabNo:'Not sure',picH:'Which body looks most like yours today? Look mostly at the belly and waist. It is a guide, not a judgment.',
 fatC:{m:['Very defined abs','Somewhat defined abs','Flat, not defined','Slightly wider waist','Visible belly','Large belly'],f:['Defined abs','Firm belly','Defined waist','Softer curves','Wider waist','Fuller belly and hips']},
